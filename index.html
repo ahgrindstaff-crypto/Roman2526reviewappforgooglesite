@@ -8,2264 +8,990 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 /* ===========================================================
-   DESIGN SYSTEM
-   =========================================================== */
+   DESIGN SYSTEM
+   =========================================================== */
 :root {
-  --bg:        #060912;
-  --bg-card:   rgba(10, 22, 44, 0.97);
-  --border:    rgba(0, 220, 255, 0.18);
-  --cyan:      #00dcff;
-  --cyan-hi:   #70efff;
-  --amber:     #ffb700;
-  --green:     #00ff88;
-  --red:       #ff3860;
-  --text:      #b8d0e8;
-  --text-hi:   #e8f4ff;
-  --text-dim:  #4a6a8a;
-  --glow-c:    0 0 18px rgba(0,220,255,0.35);
-  --glow-g:    0 0 18px rgba(0,255,136,0.4);
-  --glow-r:    0 0 18px rgba(255,56,96,0.4);
-  --glow-a:    0 0 18px rgba(255,183,0,0.4);
+  --bg:        #060912;
+  --bg-card:   rgba(10, 22, 44, 0.97);
+  --border:    rgba(0, 220, 255, 0.18);
+  --cyan:      #00dcff;
+  --cyan-hi:   #70efff;
+  --amber:     #ffb700;
+  --green:     #00ff88;
+  --red:       #ff3860;
+  --text:      #b8d0e8;
+  --text-hi:   #e8f4ff;
+  --text-dim:  #4a6a8a;
+  --glow-c:    0 0 18px rgba(0,220,255,0.35);
+  --glow-g:    0 0 18px rgba(0,255,136,0.4);
+  --glow-r:    0 0 18px rgba(255,56,96,0.4);
+  --glow-a:    0 0 18px rgba(255,183,0,0.4);
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Share Tech Mono', monospace;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow-x: hidden;
-  background-image:
-    linear-gradient(rgba(0,220,255,0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,220,255,0.035) 1px, transparent 1px);
-  background-size: 52px 52px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Share Tech Mono', monospace;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  background-image:
+    linear-gradient(rgba(0,220,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,220,255,0.035) 1px, transparent 1px);
+  background-size: 52px 52px;
 }
-/* scanline overlay */
 body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.04) 3px, rgba(0,0,0,0.04) 4px);
-  pointer-events: none;
-  z-index: 9999;
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.04) 3px, rgba(0,0,0,0.04) 4px);
+  pointer-events: none;
+  z-index: 9999;
 }
 
 /* ===========================================================
-   SCREEN SYSTEM
-   =========================================================== */
+   SCREEN SYSTEM
+   =========================================================== */
 .screen { display: none; width: 100%; max-width: 680px; padding: 24px 20px; margin: 0 auto; }
 .screen.active { display: flex; flex-direction: column; animation: screenIn 0.38s ease; }
 @keyframes screenIn { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
 
 /* ===========================================================
-   TYPOGRAPHY
-   =========================================================== */
+   TYPOGRAPHY
+   =========================================================== */
 .orb { font-family: 'Orbitron', sans-serif; }
 .glow { color: var(--cyan-hi); text-shadow: 0 0 12px rgba(112,239,255,0.55), 0 0 36px rgba(0,220,255,0.25); }
 
 /* ===========================================================
-   CARD
-   =========================================================== */
+   CARD
+   =========================================================== */
 .card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 30px 28px;
-  position: relative;
-  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 30px 28px;
+  position: relative;
+  overflow: hidden;
 }
 .card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
 }
 
 /* ===========================================================
-   BUTTONS
-   =========================================================== */
+   BUTTONS
+   =========================================================== */
 .btn {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 13px 26px;
-  border: none;
-  border-radius: 7px;
-  cursor: pointer;
-  transition: all 0.18s;
-  text-transform: uppercase;
-  display: inline-block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 13px 26px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.18s;
+  text-transform: uppercase;
+  display: inline-block;
 }
 .btn-primary {
-  background: transparent;
-  border: 2px solid var(--cyan);
-  color: var(--cyan);
+  background: transparent;
+  border: 2px solid var(--cyan);
+  color: var(--cyan);
 }
 .btn-primary:hover { background: var(--cyan); color: var(--bg); box-shadow: var(--glow-c); }
 .btn-secondary {
-  background: transparent;
-  border: 1px solid var(--text-dim);
-  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid var(--text-dim);
+  color: var(--text-dim);
 }
 .btn-secondary:hover { border-color: var(--text); color: var(--text); }
 .btn-danger {
-  background: transparent;
-  border: 1px solid var(--red);
-  color: var(--red);
+  background: transparent;
+  border: 1px solid var(--red);
+  color: var(--red);
 }
 .btn-danger:hover { background: var(--red); color: #fff; box-shadow: var(--glow-r); }
 .btn-amber {
-  background: transparent;
-  border: 1px solid var(--amber);
-  color: var(--amber);
+  background: transparent;
+  border: 1px solid var(--amber);
+  color: var(--amber);
 }
 .btn-amber:hover { background: var(--amber); color: var(--bg); box-shadow: var(--glow-a); }
 
 /* ===========================================================
-   PROGRESS TRACK
-   =========================================================== */
+   PROGRESS TRACK
+   =========================================================== */
 .p-track { display: flex; gap: 3px; }
 .p-seg {
-  flex: 1; height: 7px;
-  background: rgba(0,220,255,0.1);
-  border-radius: 2px;
-  transition: background 0.3s, box-shadow 0.3s;
+  flex: 1; height: 7px;
+  background: rgba(0,220,255,0.1);
+  border-radius: 2px;
+  transition: background 0.3s, box-shadow 0.3s;
 }
 .p-seg.unlocked { background: var(--green); box-shadow: 0 0 8px rgba(0,255,136,0.45); }
-.p-seg.skipped  { background: var(--amber); box-shadow: 0 0 6px rgba(255,183,0,0.35); }
-.p-seg.current  { background: var(--cyan); box-shadow: 0 0 10px rgba(0,220,255,0.5); animation: blink 1s ease-in-out infinite alternate; }
+.p-seg.skipped  { background: var(--amber); box-shadow: 0 0 6px rgba(255,183,0,0.35); }
+.p-seg.current  { background: var(--cyan); box-shadow: 0 0 10px rgba(0,220,255,0.5); animation: blink 1s ease-in-out infinite alternate; }
 @keyframes blink { from { opacity:.55; } to { opacity:1; } }
 
 /* ===========================================================
-   CHOICE BUTTONS
-   =========================================================== */
+   CHOICE BUTTONS
+   =========================================================== */
 .choices { display: flex; flex-direction: column; gap: 10px; margin: 22px 0; }
 .choice-btn {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 13px 16px;
-  background: rgba(0,220,255,0.03);
-  border: 1px solid rgba(0,220,255,0.14);
-  border-radius: 8px;
-  color: var(--text);
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 0.93rem;
-  cursor: pointer;
-  text-align: left;
-  transition: border-color 0.14s, background 0.14s, transform 0.1s;
-  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  background: rgba(0,220,255,0.03);
+  border: 1px solid rgba(0,220,255,0.14);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.93rem;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.14s, background 0.14s, transform 0.1s;
+  width: 100%;
 }
 .choice-btn:hover:not(:disabled) {
-  border-color: var(--cyan);
-  background: rgba(0,220,255,0.07);
-  color: var(--text-hi);
-  box-shadow: var(--glow-c);
-  transform: translateX(4px);
+  border-color: var(--cyan);
+  background: rgba(0,220,255,0.07);
+  color: var(--text-hi);
+  box-shadow: var(--glow-c);
+  transform: translateX(4px);
 }
 .letter {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--cyan);
-  min-width: 24px; height: 24px;
-  border: 1px solid rgba(0,220,255,0.4);
-  border-radius: 4px;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--cyan);
+  min-width: 24px; height: 24px;
+  border: 1px solid rgba(0,220,255,0.4);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
 }
-.choice-btn.correct  { border-color: var(--green) !important; background: rgba(0,255,136,0.09) !important; color: var(--green) !important; box-shadow: var(--glow-g) !important; }
+.choice-btn.correct  { border-color: var(--green) !important; background: rgba(0,255,136,0.09) !important; color: var(--green) !important; box-shadow: var(--glow-g) !important; }
 .choice-btn.correct .letter { border-color: var(--green); color: var(--green); }
-.choice-btn.wrong    { border-color: var(--red)   !important; background: rgba(255,56,96,0.09)   !important; color: var(--red)   !important; animation: shake 0.42s ease; }
-.choice-btn.wrong .letter   { border-color: var(--red);   color: var(--red);   }
-.choice-btn.revealed { border-color: var(--amber) !important; background: rgba(255,183,0,0.08)   !important; color: var(--amber) !important; }
+.choice-btn.wrong    { border-color: var(--red)   !important; background: rgba(255,56,96,0.09)   !important; color: var(--red)   !important; animation: shake 0.42s ease; }
+.choice-btn.wrong .letter   { border-color: var(--red);   color: var(--red);   }
+.choice-btn.revealed { border-color: var(--amber) !important; background: rgba(255,183,0,0.08)   !important; color: var(--amber) !important; }
 .choice-btn.revealed .letter{ border-color: var(--amber); color: var(--amber); }
 .choice-btn:disabled { cursor: not-allowed; opacity: 0.85; transform: none !important; }
 @keyframes shake {
-  0%,100%{ transform:translateX(0); }
-  20%{ transform:translateX(-7px); }
-  40%{ transform:translateX(7px);  }
-  60%{ transform:translateX(-4px); }
-  80%{ transform:translateX(4px);  }
+  0%,100%{ transform:translateX(0); }
+  20%{ transform:translateX(-7px); }
+  40%{ transform:translateX(7px);  }
+  60%{ transform:translateX(-4px); }
+  80%{ transform:translateX(4px);  }
 }
 
 /* ===========================================================
-   FEEDBACK
-   =========================================================== */
+   FEEDBACK
+   =========================================================== */
 .fb { padding: 11px 15px; border-radius: 6px; margin-top: 8px; font-size: 0.88rem; display: none; }
 .fb.show { display: block; }
 .fb-hint { background: rgba(255,183,0,0.07); border-left: 3px solid var(--amber); color: var(--amber); }
-.fb-ok   { background: rgba(0,255,136,0.07); border-left: 3px solid var(--green); color: var(--green); }
+.fb-ok   { background: rgba(0,255,136,0.07); border-left: 3px solid var(--green); color: var(--green); }
 
 /* ===========================================================
-   SPLASH
-   =========================================================== */
+   SPLASH
+   =========================================================== */
 .splash-wrap {
-  min-height: 100vh;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  text-align: center; padding: 40px 10px; width: 100%;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 40px 10px; width: 100%;
 }
 .lock-ico {
-  font-size: 5rem; margin-bottom: 22px;
-  filter: drop-shadow(0 0 22px rgba(0,220,255,0.5));
-  animation: float 3.2s ease-in-out infinite;
+  font-size: 5rem; margin-bottom: 22px;
+  filter: drop-shadow(0 0 22px rgba(0,220,255,0.5));
+  animation: float 3.2s ease-in-out infinite;
 }
 @keyframes float { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-10px); } }
 
 .splash-title {
-  font-size: clamp(2rem, 6vw, 3.6rem);
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  line-height: 1.05;
-  color: var(--cyan-hi);
-  text-shadow: 0 0 22px rgba(112,239,255,0.5), 0 0 55px rgba(0,220,255,0.2);
-  animation: glitch 5s steps(2) infinite;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  line-height: 1.05;
+  color: var(--cyan-hi);
+  text-shadow: 0 0 22px rgba(112,239,255,0.5), 0 0 55px rgba(0,220,255,0.2);
+  animation: glitch 5s steps(2) infinite;
 }
 @keyframes glitch {
-  0%,94%,100%{ text-shadow: 0 0 22px rgba(112,239,255,0.5), 0 0 55px rgba(0,220,255,0.2); }
-  95%{ text-shadow: -3px 0 var(--red), 3px 0 var(--cyan); transform: translateX(2px); }
-  96%{ text-shadow:  3px 0 var(--green), -3px 0 var(--red); transform: translateX(-2px); }
-  97%{ text-shadow: 0 0 22px rgba(112,239,255,0.5); transform: translateX(0); }
+  0%,94%,100%{ text-shadow: 0 0 22px rgba(112,239,255,0.5), 0 0 55px rgba(0,220,255,0.2); }
+  95%{ text-shadow: -3px 0 var(--red), 3px 0 var(--cyan); transform: translateX(2px); }
+  96%{ text-shadow:  3px 0 var(--green), -3px 0 var(--red); transform: translateX(-2px); }
+  97%{ text-shadow: 0 0 22px rgba(112,239,255,0.5); transform: translateX(0); }
 }
 .splash-sub {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.28em;
-  color: var(--amber);
-  text-transform: uppercase;
-  margin: 8px 0 36px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  color: var(--amber);
+  text-transform: uppercase;
+  margin: 8px 0 36px;
 }
 .badges { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
 .badge {
-  font-size: 0.75rem;
-  color: var(--text-dim);
-  border: 1px solid rgba(0,220,255,0.15);
-  border-radius: 100px;
-  padding: 5px 14px;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  border: 1px solid rgba(0,220,255,0.15);
+  border-radius: 100px;
+  padding: 5px 14px;
 }
 .badge span { color: var(--cyan); }
 
 /* ===========================================================
-   CODENAME SCREEN
-   =========================================================== */
+   CODENAME SCREEN
+   =========================================================== */
 .code-input {
-  background: rgba(0,220,255,0.04);
-  border: 1px solid rgba(0,220,255,0.3);
-  border-radius: 7px;
-  color: var(--cyan-hi);
-  font-family: 'Orbitron', sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  padding: 14px 20px;
-  width: 100%;
-  text-align: center;
-  text-transform: uppercase;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  background: rgba(0,220,255,0.04);
+  border: 1px solid rgba(0,220,255,0.3);
+  border-radius: 7px;
+  color: var(--cyan-hi);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  padding: 14px 20px;
+  width: 100%;
+  text-align: center;
+  text-transform: uppercase;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 .code-input::placeholder { font-weight: 400; font-size: 0.82rem; letter-spacing: 0.08em; color: var(--text-dim); }
 .code-input:focus { border-color: var(--cyan); box-shadow: var(--glow-c); }
 
 /* ===========================================================
-   QUESTION SCREEN – TOP BAR
-   =========================================================== */
+   QUESTION SCREEN – TOP BAR
+   =========================================================== */
 .top-bar { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 14px; padding-top: 4px; }
 .mission-lbl { font-family: 'Orbitron', sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 6px; }
-.q-counter   { font-family: 'Orbitron', sans-serif; font-size: 0.72rem; color: var(--text-dim); white-space: nowrap; padding-left: 12px; }
+.q-counter   { font-family: 'Orbitron', sans-serif; font-size: 0.72rem; color: var(--text-dim); white-space: nowrap; padding-left: 12px; }
 
 .room-badge {
-  display: inline-block;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 0.63rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--amber);
-  border: 1px solid rgba(255,183,0,0.32);
-  border-radius: 100px;
-  padding: 4px 13px;
-  text-transform: uppercase;
-  margin-bottom: 14px;
+  display: inline-block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+  border: 1px solid rgba(255,183,0,0.32);
+  border-radius: 100px;
+  padding: 4px 13px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
 }
 .q-text { font-size: 1.07rem; color: var(--text-hi); line-height: 1.65; }
 
 /* ===========================================================
-   RESULTS
-   =========================================================== */
+   RESULTS
+   =========================================================== */
 .res-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  margin: 20px 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 20px 0;
 }
 .r-cell {
-  aspect-ratio: 1;
-  border-radius: 8px;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  font-family: 'Orbitron', sans-serif;
-  border: 1px solid;
-  cursor: default;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-family: 'Orbitron', sans-serif;
+  border: 1px solid;
+  cursor: default;
 }
 .r-cell .rn { font-size: 0.6rem; opacity: 0.65; margin-bottom: 2px; }
 .r-cell .ri { font-size: 1.15rem; }
 .r-cell.unlocked { background: rgba(0,255,136,0.09); border-color: var(--green); color: var(--green); box-shadow: 0 0 8px rgba(0,255,136,0.18); }
-.r-cell.skipped  { background: rgba(255,56,96,0.09);  border-color: var(--red);   color: var(--red); }
-.r-cell.pending  { background: rgba(0,220,255,0.04);  border-color: rgba(0,220,255,0.1); color: var(--text-dim); }
+.r-cell.skipped  { background: rgba(255,56,96,0.09);  border-color: var(--red);   color: var(--red); }
+.r-cell.pending  { background: rgba(0,220,255,0.04);  border-color: rgba(0,220,255,0.1); color: var(--text-dim); }
 
 .score-big { font-family: 'Orbitron', sans-serif; font-size: 3.4rem; font-weight: 900; color: var(--cyan-hi); text-shadow: 0 0 28px rgba(0,220,255,0.35); text-align: center; }
 .score-lbl { text-align: center; font-size: 0.72rem; letter-spacing: 0.2em; color: var(--text-dim); text-transform: uppercase; margin-top: 4px; }
-.stars     { font-size: 1.8rem; text-align: center; margin: 14px 0; filter: drop-shadow(0 0 6px rgba(255,183,0,0.5)); }
+.stars     { font-size: 1.8rem; text-align: center; margin: 14px 0; filter: drop-shadow(0 0 6px rgba(255,183,0,0.5)); }
 
 .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
-.stat-box  { background: rgba(0,220,255,0.04); border: 1px solid rgba(0,220,255,0.1); border-radius: 8px; padding: 14px 8px; text-align: center; }
-.stat-val  { font-family: 'Orbitron', sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--cyan-hi); }
-.stat-lbl  { font-size: 0.68rem; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+.stat-box  { background: rgba(0,220,255,0.04); border: 1px solid rgba(0,220,255,0.1); border-radius: 8px; padding: 14px 8px; text-align: center; }
+.stat-val  { font-family: 'Orbitron', sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--cyan-hi); }
+.stat-lbl  { font-size: 0.68rem; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
 
 .shot-banner {
-  background: linear-gradient(135deg, rgba(255,183,0,0.09), rgba(255,183,0,0.04));
-  border: 2px solid var(--amber);
-  border-radius: 10px;
-  padding: 18px 20px;
-  text-align: center;
-  margin: 22px 0;
-  animation: glow-pulse 2.2s ease-in-out infinite;
+  background: linear-gradient(135deg, rgba(255,183,0,0.09), rgba(255,183,0,0.04));
+  border: 2px solid var(--amber);
+  border-radius: 10px;
+  padding: 18px 20px;
+  text-align: center;
+  margin: 22px 0;
+  animation: glow-pulse 2.2s ease-in-out infinite;
 }
 @keyframes glow-pulse { 0%,100%{ box-shadow:0 0 8px rgba(255,183,0,0.18); } 50%{ box-shadow:0 0 28px rgba(255,183,0,0.38); } }
 .shot-banner h3 { font-family: 'Orbitron', sans-serif; color: var(--amber); font-size: 0.95rem; letter-spacing: 0.1em; margin-bottom: 7px; }
-.shot-banner p  { font-size: 0.78rem; color: var(--text-dim); line-height: 1.7; }
+.shot-banner p  { font-size: 0.78rem; color: var(--text-dim); line-height: 1.7; }
 
 /* ===========================================================
-   FIXED UI
-   =========================================================== */
+   FIXED UI
+   =========================================================== */
 #fab-reset {
-  position: fixed; bottom: 20px; right: 20px;
-  background: rgba(8,14,30,0.92);
-  border: 1px solid rgba(255,56,96,0.4);
-  border-radius: 8px;
-  color: var(--red);
-  font-family: 'Orbitron', sans-serif;
-  font-size: 0.62rem; letter-spacing: 0.1em;
-  padding: 10px 14px;
-  cursor: pointer; z-index: 500; display: none;
-  transition: all 0.18s; text-transform: uppercase;
+  position: fixed; bottom: 20px; right: 20px;
+  background: rgba(8,14,30,0.92);
+  border: 1px solid rgba(255,56,96,0.4);
+  border-radius: 8px;
+  color: var(--red);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.62rem; letter-spacing: 0.1em;
+  padding: 10px 14px;
+  cursor: pointer; z-index: 500; display: none;
+  transition: all 0.18s; text-transform: uppercase;
 }
 #fab-reset:hover { background: rgba(255,56,96,0.14); box-shadow: var(--glow-r); }
 
-/* unlock flash */
 #flash {
-  position: fixed; inset: 0;
-  background: rgba(0,255,136,0.07);
-  pointer-events: none; z-index: 800;
-  opacity: 0; transition: opacity 0s;
+  position: fixed; inset: 0;
+  background: rgba(0,255,136,0.07);
+  pointer-events: none; z-index: 800;
+  opacity: 0; transition: opacity 0s;
 }
 #flash.on { opacity: 1; }
 
 /* ===========================================================
-   MODAL
-   =========================================================== */
+   MODAL
+   =========================================================== */
 .modal-bg {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.82);
-  display: none; align-items: center; justify-content: center;
-  z-index: 900; backdrop-filter: blur(5px);
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.82);
+  display: none; align-items: center; justify-content: center;
+  z-index: 900; backdrop-filter: blur(5px);
 }
 .modal-bg.show { display: flex; }
 .modal-box {
-  background: #08101f;
-  border: 1px solid var(--red);
-  border-radius: 14px;
-  padding: 32px;
-  max-width: 360px; width: 90%;
-  text-align: center;
-  box-shadow: var(--glow-r);
+  background: #08101f;
+  border: 1px solid var(--red);
+  border-radius: 14px;
+  padding: 32px;
+  max-width: 360px; width: 90%;
+  text-align: center;
+  box-shadow: var(--glow-r);
 }
 
 /* ===========================================================
-   HELPERS
-   =========================================================== */
-.row   { display: flex; gap: 10px; align-items: center; }
-.cen   { display: flex; align-items: center; justify-content: center; }
-.mt12  { margin-top: 12px; }
-.mt18  { margin-top: 18px; }
-.mt24  { margin-top: 24px; }
-.mb16  { margin-bottom: 16px; }
-.dim   { color: var(--text-dim); font-size: 0.82rem; }
-.tcen  { text-align: center; }
+   HELPERS
+   =========================================================== */
+.row   { display: flex; gap: 10px; align-items: center; }
+.cen   { display: flex; align-items: center; justify-content: center; }
+.mt12  { margin-top: 12px; }
+.mt18  { margin-top: 18px; }
+.mt24  { margin-top: 24px; }
+.mb16  { margin-bottom: 16px; }
+.dim   { color: var(--text-dim); font-size: 0.82rem; }
+.tcen  { text-align: center; }
 
 /* ===========================================================
-   MOBILE
-   =========================================================== */
+   MOBILE
+   =========================================================== */
 @media (max-width: 500px) {
-  .card  { padding: 20px 16px; }
-  .choice-btn { font-size: 0.85rem; padding: 11px 12px; }
-  .res-grid   { grid-template-columns: repeat(4, 1fr); }
-  .stats-row  { grid-template-columns: repeat(2, 1fr); }
-  .splash-title { font-size: 1.85rem; }
-  .score-big  { font-size: 2.6rem; }
+  .card  { padding: 20px 16px; }
+  .choice-btn { font-size: 0.85rem; padding: 11px 12px; }
+  .res-grid   { grid-template-columns: repeat(4, 1fr); }
+  .stats-row  { grid-template-columns: repeat(2, 1fr); }
+  .splash-title { font-size: 1.85rem; }
+  .score-big  { font-size: 2.6rem; }
 }
 </style>
 </head>
 <body>
 
-<!-- FLASH OVERLAY -->
 <div id="flash"></div>
-
-<!-- RESET FAB -->
 <button id="fab-reset" onclick="confirmReset()">&#10227; Restart</button>
 
-<!-- ============================================================
-     MODAL — confirm restart
-     ============================================================ -->
 <div class="modal-bg" id="modal-reset">
-  <div class="modal-box">
-    <div style="font-size:2.4rem;margin-bottom:14px">&#9888;&#65039;</div>
-    <h2 class="orb glow" style="font-size:0.95rem;letter-spacing:0.1em;margin-bottom:10px">MISSION ABORT?</h2>
-    <p class="dim" style="margin-bottom:22px">All progress will be erased and you will start over. Are you sure?</p>
-    <div class="row cen" style="gap:14px">
-      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-      <button class="btn btn-danger"    onclick="fullReset()">Yes, Restart</button>
-    </div>
-  </div>
+  <div class="modal-box">
+    <div style="font-size:2.4rem;margin-bottom:14px">&#9888;&#65039;</div>
+    <h2 class="orb glow" style="font-size:0.95rem;letter-spacing:0.1em;margin-bottom:10px">MISSION ABORT?</h2>
+    <p class="dim" style="margin-bottom:22px">All progress will be erased and you will start over. Are you sure?</p>
+    <div class="row cen" style="gap:14px">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-danger"    onclick="fullReset()">Yes, Restart</button>
+    </div>
+  </div>
 </div>
 
-<!-- ============================================================
-     SCREEN: SPLASH
-     ============================================================ -->
+<!-- SPLASH -->
 <div id="screen-splash" class="screen active">
-  <div class="splash-wrap">
-    <div class="lock-ico">&#128272;</div>
-    <h1 class="orb splash-title" id="spl-title">ESCAPE ROOM</h1>
-    <p class="splash-sub" id="spl-sub">Loading…</p>
-    <div class="badges">
-      <div class="badge"><span>20</span> Rooms</div>
-      <div class="badge">No Account Needed</div>
-      <div class="badge">Progress Saved Locally</div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:280px">
-      <button class="btn btn-primary" style="width:100%;padding:15px;font-size:0.85rem" onclick="startFresh()">&#9654; BEGIN MISSION</button>
-      <button class="btn btn-secondary" id="resume-btn" style="width:100%;display:none" onclick="resumeMission()">&#10227; RESUME MISSION</button>
-    </div>
-    <p class="dim mt18" id="spl-credit"></p>
-  </div>
+  <div class="splash-wrap">
+    <div class="lock-ico">&#128272;</div>
+    <h1 class="orb splash-title" id="spl-title">ESCAPE ROOM</h1>
+    <p class="splash-sub" id="spl-sub">Loading…</p>
+    <div class="badges">
+      <div class="badge"><span>20</span> Rooms</div>
+      <div class="badge">No Account Needed</div>
+      <div class="badge">Progress Saved Locally</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:280px">
+      <button class="btn btn-primary" style="width:100%;padding:15px;font-size:0.85rem" onclick="startFresh()">&#9654; BEGIN MISSION</button>
+      <button class="btn btn-secondary" id="resume-btn" style="width:100%;display:none" onclick="resumeMission()">&#10227; RESUME MISSION</button>
+    </div>
+    <p class="dim mt18" id="spl-credit"></p>
+  </div>
 </div>
 
-<!-- ============================================================
-     SCREEN: CODENAME
-     ============================================================ -->
+<!-- CODENAME -->
 <div id="screen-codename" class="screen">
-  <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%">
-    <div class="card" style="width:100%">
-      <div class="tcen mb16" style="margin-bottom:26px">
-        <div style="font-size:3rem;margin-bottom:12px">&#128373;&#65039;</div>
-        <h2 class="orb glow" style="font-size:1.1rem;letter-spacing:0.1em;margin-bottom:8px">AGENT IDENTIFICATION</h2>
-        <p class="dim">Enter a codename for your results screenshot.</p>
-        <p class="dim">No real name needed — just a fun nickname!</p>
-      </div>
-      <input
-        type="text"
-        id="codename-input"
-        class="code-input"
-        placeholder="e.g.  PIXEL  ·  SHADOW  ·  ACE"
-        maxlength="18"
-        autocomplete="off"
-        spellcheck="false"
-        onkeydown="if(event.key==='Enter') submitCodename()"
-      >
-      <button class="btn btn-primary mt18" style="width:100%" onclick="submitCodename()">PROCEED &#8594;</button>
-      <p class="dim tcen mt12" style="font-size:0.72rem">
-        &#128203; Your codename only appears on your results page. Nothing is sent anywhere.
-      </p>
-    </div>
-  </div>
+  <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%">
+    <div class="card" style="width:100%">
+      <div class="tcen mb16" style="margin-bottom:26px">
+        <div style="font-size:3rem;margin-bottom:12px">&#128373;&#65039;</div>
+        <h2 class="orb glow" style="font-size:1.1rem;letter-spacing:0.1em;margin-bottom:8px">AGENT IDENTIFICATION</h2>
+        <p class="dim">Enter a codename for your results screenshot.</p>
+        <p class="dim">No real name needed — just a fun nickname!</p>
+      </div>
+      <input
+        type="text"
+        id="codename-input"
+        class="code-input"
+        placeholder="e.g.  PIXEL  ·  SHADOW  ·  ACE"
+        maxlength="18"
+        autocomplete="off"
+        spellcheck="false"
+        onkeydown="if(event.key==='Enter') submitCodename()"
+      >
+      <button class="btn btn-primary mt18" style="width:100%" onclick="submitCodename()">PROCEED &#8594;</button>
+      <p class="dim tcen mt12" style="font-size:0.72rem">
+        &#128203; Your codename only appears on your results page. Nothing is sent anywhere.
+      </p>
+    </div>
+  </div>
 </div>
 
-<!-- ============================================================
-     SCREEN: QUESTION
-     ============================================================ -->
+<!-- QUESTION -->
 <div id="screen-question" class="screen">
-
-  <!-- top bar -->
-  <div class="top-bar">
-    <div style="flex:1">
-      <div class="mission-lbl">Mission Progress</div>
-      <div class="p-track" id="p-track"></div>
-    </div>
-    <div class="q-counter orb" id="q-count">1 / 20</div>
-  </div>
-
-  <!-- question card -->
-  <div class="card" id="q-card">
-    <div class="room-badge" id="room-badge">Room 1</div>
-    <div class="q-text" id="q-text"></div>
-    <div class="choices" id="choices"></div>
-    <div class="fb fb-hint" id="hint-box"></div>
-    <div class="fb fb-ok"   id="ok-box">&#10003;&nbsp; ACCESS GRANTED — moving to next room…</div>
-  </div>
-
-  <!-- bottom controls -->
-  <div class="row mt18" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
-    <button class="btn btn-secondary" onclick="resetQ()" style="font-size:0.68rem;padding:10px 15px">
-      &#8635; Reset This Question
-    </button>
-    <button class="btn btn-amber" id="skip-btn" style="font-size:0.68rem;padding:10px 15px;display:none" onclick="skipQ()">
-      &#8594; Skip Room
-    </button>
-  </div>
-
+  <div class="top-bar">
+    <div style="flex:1">
+      <div class="mission-lbl">Mission Progress</div>
+      <div class="p-track" id="p-track"></div>
+    </div>
+    <div class="q-counter orb" id="q-count">1 / 20</div>
+  </div>
+  <div class="card" id="q-card">
+    <div class="room-badge" id="room-badge">Room 1</div>
+    <div class="q-text" id="q-text"></div>
+    <div class="choices" id="choices"></div>
+    <div class="fb fb-hint" id="hint-box"></div>
+    <div class="fb fb-ok"   id="ok-box">&#10003;&nbsp; ACCESS GRANTED — moving to next room…</div>
+  </div>
+  <div class="row mt18" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+    <button class="btn btn-secondary" onclick="resetQ()" style="font-size:0.68rem;padding:10px 15px">
+      &#8635; Reset This Question
+    </button>
+    <button class="btn btn-amber" id="skip-btn" style="font-size:0.68rem;padding:10px 15px;display:none" onclick="skipQ()">
+      &#8594; Skip Room
+    </button>
+  </div>
 </div>
 
-<!-- ============================================================
-     SCREEN: RESULTS
-     ============================================================ -->
+<!-- RESULTS -->
 <div id="screen-results" class="screen">
-  <div style="padding:16px 0 32px">
-
-    <div class="tcen" style="margin-bottom:18px">
-      <div class="orb dim" style="font-size:0.68rem;letter-spacing:0.28em;text-transform:uppercase;margin-bottom:10px">Mission Debrief</div>
-      <h1 class="orb" id="res-headline" style="font-size:1.65rem;margin-bottom:5px"></h1>
-      <p class="dim" id="res-agent"></p>
-    </div>
-
-    <div class="card">
-
-      <div class="score-big" id="res-score"></div>
-      <div class="score-lbl">ROOMS UNLOCKED</div>
-      <div class="stars"     id="res-stars"></div>
-
-      <div class="stats-row">
-        <div class="stat-box"><div class="stat-val" id="st-time">—</div><div class="stat-lbl">Time</div></div>
-        <div class="stat-box"><div class="stat-val" id="st-ok">—</div><div class="stat-lbl">Correct</div></div>
-        <div class="stat-box"><div class="stat-val" id="st-skip">—</div><div class="stat-lbl">Skipped</div></div>
-      </div>
-
-      <div class="orb dim" style="font-size:0.68rem;letter-spacing:0.14em;margin-bottom:10px">ROOM BREAKDOWN</div>
-      <div class="res-grid" id="res-grid"></div>
-
-      <div class="shot-banner">
-        <h3>&#128247; SCREENSHOT THIS PAGE NOW</h3>
-        <p>
-          Windows: <strong>Win + Shift + S</strong> or Snipping Tool<br>
-          Mac: <strong>Cmd + Shift + 4</strong><br>
-          Chromebook: <strong>Ctrl + Shift + Show Windows key</strong>
-        </p>
-      </div>
-
-      <button class="btn btn-primary" style="width:100%" onclick="confirmReset()">&#10227; Play Again</button>
-    </div>
-
-    <p class="dim tcen mt18" id="res-footer" style="font-size:0.72rem"></p>
-
-  </div>
+  <div style="padding:16px 0 32px">
+    <div class="tcen" style="margin-bottom:18px">
+      <div class="orb dim" style="font-size:0.68rem;letter-spacing:0.28em;text-transform:uppercase;margin-bottom:10px">Mission Debrief</div>
+      <h1 class="orb" id="res-headline" style="font-size:1.65rem;margin-bottom:5px"></h1>
+      <p class="dim" id="res-agent"></p>
+    </div>
+    <div class="card">
+      <div class="score-big" id="res-score"></div>
+      <div class="score-lbl">ROOMS UNLOCKED</div>
+      <div class="stars"     id="res-stars"></div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-val" id="st-time">—</div><div class="stat-lbl">Time</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-ok">—</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-skip">—</div><div class="stat-lbl">Skipped</div></div>
+      </div>
+      <div class="orb dim" style="font-size:0.68rem;letter-spacing:0.14em;margin-bottom:10px">ROOM BREAKDOWN</div>
+      <div class="res-grid" id="res-grid"></div>
+      <div class="shot-banner">
+        <h3>&#128247; SCREENSHOT THIS PAGE NOW</h3>
+        <p>
+          Windows: <strong>Win + Shift + S</strong> or Snipping Tool<br>
+          Mac: <strong>Cmd + Shift + 4</strong><br>
+          Chromebook: <strong>Ctrl + Shift + Show Windows key</strong>
+        </p>
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="confirmReset()">&#10227; Play Again</button>
+    </div>
+    <p class="dim tcen mt18" id="res-footer" style="font-size:0.72rem"></p>
+  </div>
 </div>
 
-<!-- ============================================================
-     ============================================================
-     JAVASCRIPT
-     ============================================================
-     ============================================================ -->
 <script>
 
 /* ================================================================
-   🔧 STUDENT CONFIGURATION ZONE
-   Edit ONLY this section to customize your escape room review for this year.
-   Everything below the dashed line is game logic — leave it alone
-   unless you know JavaScript!
-   ================================================================ */
+   🔧 TEACHER CONFIGURATION ZONE
+   ================================================================ */
 
 const CONFIG = {
-  title:      "Operation: 2025-2026 School Year",       // Big title on the splash screen
-  subtitle:   "Sphero Bot: Final Review",       // Your unit or topic name
-  teacher:    "Roman",               // Your name (shows on results)
-  subject:    "Blue Valley 229  |  CS",        // Course / school (shows on results)
-  storageKey: "bv229_room_v1"                  // ← Change the version number (v1→v2 etc.)
-                                               //   whenever you want a fresh start for everyone
+  title:      "Operation: 2025-2026 School Year",
+  subtitle:   "Sphero Bot: Final Review",
+  teacher:    "Roman",
+  subject:    "Blue Valley 229  |  CS",
+  storageKey: "bv229_sphero_v1"
 };
 
-/*
-  QUESTIONS — 20 entries, one per room.
-
-  Each question needs:
-    room     : string   — flavor name displayed in the badge (keep it fun!)
-    question : string   — the actual question text
-    choices  : string[] — 2 to 4 answer options (the array can have 2, 3, or 4 items)
-    answer   : number   — INDEX of the correct choice (0 = first, 1 = second, etc.)
-    hint     : string   — shown after a wrong attempt to nudge students in the right direction
-*/
-
 const QUESTIONS = [
-  {
-    room:     "Sphero Direction",
-    question: "Do Sphero Bots have sensors?",
-    choices:  ["Yes", "No",],
-    answer:   0,
-    hint:     "Think of our different projects! 🔒"
-  },
-  {
-    room:     "types of code",
-    question: 'Can sphero bots use javascript?”,
-    choices:  ["No", "Yes",],
-    answer:   1,
-    hint:     "Bots caan be proggramed in many ways. 📝"
-  },
-  {
-    room:     "Sphero sense",
-    question: "Do our spheros have leds?",
-    choices:  ["Yes", "No",],
-    answer:   0,
-    hint:     "Think of the Ipad."
-  },
-  {
-    room:     "Sphero Blocks",
-    question: "Can you code your own blocks in the sphero app.",
-    choices:   ["No", "Yes",],
-    answer:   1,
-    hint:     "Think of the sphero app. 🎯"
-  },
-  {
-    room:     "Sphero fun",
-    question: "Are spheros a fun learning tool?",
-    choices:  ["No", "Yes",],
-    answer:   1,
-    hint:     "What do you think🔗"
-  },
-  {
-    room:     "Battery life",
-    question: "How long does a sphero battery last?",
-    choices:  ["2 hours", "1 hour", "10 hours", "20 mins"],
-    answer:   0,
-    hint:     "It rhymes with 2🔍"
-  },
-  {
-    room:     "Sphero thinking",
-    question: "Does sphero use javascript?",
-    choices:  ["IDK  '", 'SI"',],
-    answer:   1,
-    hint:     "It lives near the top-left of your keyboard, just below the Escape key! ⌨️"
-  },
-  {
-    room:     "Condition Control Room",
-    question: "In an if / else statement, when does the ELSE block execute?",
-    choices:  ["IDK", "When the condition is maybe", "When the if condition is false", "It never runs on its own"],
-    answer:   2,
-    hint:     "else is the backup plan — it only runs when the if condition did NOT happen. 🔄"
-  },
-  {
-    room:     "Speed",
-    question: "How fast can a sphero go?",
-    choices:  ["10", "250", "5", "1000"],
-    answer:   1,
-    hint:     "Think about a race"
-  },
-  {
-    room:     "Ipad",
-    question: "You must return the Ipad:",
-    choices:  [
-      "Into the number spot it goes with and plug it it",
-      "Leave it on the ground",
-      "Put it into a random spot",
-      "IDK"
-    ],
-    answer:   0,
-    hint:     "Common sense 🏷️"
-  },
-  {
-    room:     "Return Route",
-    question: "Can blocks move the sphero without a stop block?",
-    choices:  ["No", "Yes"],
-    answer:   0,
-    hint:     "What does a sphero need before it moves"
-  },
-  {
-    room:     "Sphero limits",
-    question: "Are the spheros we use water proof?"",
-    choices:  ["No", "Yes",,
-    answer:   0,
-    hint:     "Think of the inside”
-  },
-  {
-    room:     "Index Intelligence",
-    question: "What is the index of the FIRST item in a JavaScript array?",
-    choices:  ["1", "-1", "0", "first"],
-    answer:   2,
-    hint:     "JavaScript (and most programming languages) starts counting at ZERO, not one! 🚀"
-  },
-  {
-    room:     "Method Mission",
-    question: "Which array method ADDS a new item to the END of an array?",
-    choices:  [".add()", ".push()", ".append()", ".insert()"],
-    answer:   1,
-    hint:     "Imagine pushing something onto the end of a stack. The method is named after exactly that action! 📚"
-  },
-  {
-    room:     "Blocks",
-    question: "What does the stop block do?",
-    choices:  [
-      "Make the sphero stop",
-      "How much the counter changes each time",
-      "Whether the loop should keep running",
-      "What code to execute on each pass"
-    ],
-    answer:   0,
-    hint:     "The condition is like a STOP sign check: 'Should I keep going?' 🔁"
-  },
-  {
-    room:     "Movement",
-    question: "Does sphero have a joystick setting?",
-    choices:  ["yes", "no",],
-    answer:   0,
-    hint:     "It rhymes with yes"
-  },
-  {
-    room:     "Shapes",
-    question: "What angle will make a sphero go straight:  [
-      "0",
-      "1",
-      "90",
-      "180'"
-    ],
-    answer:   0,
-    hint:     "For going straight use  angle"
-  },
-  {
-    room:     "Shapes",
-    question: "How many sides are on a square?",
-    choices:  ["4", "1",],
-    answer:   2,
-    hint:     "2nd grade math"
-  },
-  {
-    room:     "Sensors",
-    question: "Does sphero use IR sensors?",
-    choices:  ["Yes"No",],
-    answer:   0,
-    hint:     "Single-line JavaScript comments start with two forward slashes — no closing symbol needed. 📝"
-  },
-  {
-    room:     "Bye Bye",
-    question: "What must you say before leaving tech class.",
-    choices:  ["Bye Mr. G", "say nothing",],
-    answer:   0,
-    hint:     "He is the best teacher. 🌐"
-  }
+  {
+    room:     "Sphero Direction",
+    question: "Do Sphero Bots have sensors?",
+    choices:  ["Yes", "No"],
+    answer:   0,
+    hint:     "Think of our different projects! 🔒"
+  },
+  {
+    // FIX 1: mismatched quotes on question string — changed opening ' to "
+    room:     "Types of Code",
+    question: "Can Sphero Bots use JavaScript?",
+    choices:  ["No", "Yes"],
+    answer:   1,
+    hint:     "Bots can be programmed in many ways. 📝"
+  },
+  {
+    room:     "Sphero Sense",
+    question: "Do our Spheros have LEDs?",
+    choices:  ["Yes", "No"],
+    answer:   0,
+    hint:     "Think of the iPad."
+  },
+  {
+    room:     "Sphero Blocks",
+    question: "Can you code your own blocks in the Sphero app?",
+    choices:  ["No", "Yes"],
+    answer:   1,
+    hint:     "Think of the Sphero app. 🎯"
+  },
+  {
+    room:     "Sphero Fun",
+    question: "Are Spheros a fun learning tool?",
+    choices:  ["No", "Yes"],
+    answer:   1,
+    hint:     "What do you think? 🔗"
+  },
+  {
+    room:     "Battery Life",
+    question: "How long does a Sphero battery last?",
+    choices:  ["2 hours", "1 hour", "10 hours", "20 mins"],
+    answer:   0,
+    hint:     "It rhymes with 2. 🔍"
+  },
+  {
+    // FIX 2: garbled choice strings ("IDK  '" and 'SI"') replaced with clean values
+    room:     "Sphero Thinking",
+    question: "Does Sphero support JavaScript?",
+    choices:  ["No", "Yes"],
+    answer:   1,
+    hint:     "Sphero EDU supports both block coding and text-based JavaScript. ⌨️"
+  },
+  {
+    room:     "Condition Control Room",
+    question: "In an if / else statement, when does the ELSE block execute?",
+    choices:  ["Always first", "When the condition is maybe", "When the if condition is false", "It never runs on its own"],
+    answer:   2,
+    hint:     "else is the backup plan — it only runs when the if condition did NOT happen. 🔄"
+  },
+  {
+    room:     "Speed",
+    question: "How fast can a Sphero go (in cm/s)?",
+    choices:  ["10", "250", "5", "1000"],
+    answer:   1,
+    hint:     "Think about a race. 🏎️"
+  },
+  {
+    room:     "iPad",
+    question: "You must return the iPad:",
+    choices:  [
+      "Into the numbered spot it belongs in and plug it in",
+      "Leave it on the ground",
+      "Put it into a random spot",
+      "IDK"
+    ],
+    answer:   0,
+    hint:     "Common sense. 🏷️"
+  },
+  {
+    room:     "Return Route",
+    question: "Can blocks move the Sphero without a stop block?",
+    choices:  ["No", "Yes"],
+    answer:   0,
+    hint:     "What does a Sphero need before it moves?"
+  },
+  {
+    // FIX 3: removed stray quote from question, fixed double-comma + missing ] in choices
+    room:     "Sphero Limits",
+    question: "Are the Spheros we use waterproof?",
+    choices:  ["No", "Yes"],
+    answer:   0,
+    hint:     "Think about the inside. 💧"
+  },
+  {
+    room:     "Index Intelligence",
+    question: "What is the index of the FIRST item in a JavaScript array?",
+    choices:  ["1", "-1", "0", "first"],
+    answer:   2,
+    hint:     "JavaScript (and most programming languages) starts counting at ZERO, not one! 🚀"
+  },
+  {
+    room:     "Method Mission",
+    question: "Which array method ADDS a new item to the END of an array?",
+    choices:  [".add()", ".push()", ".append()", ".insert()"],
+    answer:   1,
+    hint:     "Imagine pushing something onto the end of a stack. The method is named after exactly that action! 📚"
+  },
+  {
+    room:     "Blocks",
+    question: "What does the stop block do?",
+    choices:  [
+      "Makes the Sphero stop",
+      "Changes how much the counter increases",
+      "Checks whether the loop should keep running",
+      "Defines what code runs on each pass"
+    ],
+    answer:   0,
+    hint:     "The stop block is like a STOP sign for your program. 🔁"
+  },
+  {
+    room:     "Movement",
+    question: "Does Sphero have a joystick setting?",
+    choices:  ["Yes", "No"],
+    answer:   0,
+    hint:     "It rhymes with yes."
+  },
+  {
+    // FIX 4: question string was never closed — the [ for choices was swallowed into it.
+    //         Also "180'" had a mismatched quote — corrected to "180".
+    room:     "Shapes",
+    question: "What angle will make a Sphero go straight?",
+    choices:  ["0", "1", "90", "180"],
+    answer:   0,
+    hint:     "For going straight, use angle 0. 🧭"
+  },
+  {
+    // FIX 5: answer was 2, but only indices 0 and 1 exist — correct answer "4" is index 0
+    room:     "Shapes",
+    question: "How many sides are on a square?",
+    choices:  ["4", "1"],
+    answer:   0,
+    hint:     "2nd grade math. 📐"
+  },
+  {
+    // FIX 6: missing comma between "Yes" and "No" in choices array
+    room:     "Sensors",
+    question: "Does Sphero use IR sensors?",
+    choices:  ["Yes", "No"],
+    answer:   0,
+    hint:     "IR stands for infrared — the same technology used in TV remotes. 📡"
+  },
+  {
+    room:     "Bye Bye",
+    question: "What must you say before leaving tech class?",
+    choices:  ["Bye Mr. G", "Say nothing"],
+    answer:   0,
+    hint:     "He is the best teacher. 🌐"
+  }
 ];
 
 /* ================================================================
-   END OF TEACHER CONFIGURATION ZONE
-   ↓ Game logic below — safe to leave as-is ↓
-   ================================================================ */
+   END OF TEACHER CONFIGURATION ZONE
+   ↓ Game logic below — leave as-is ↓
+   ================================================================ */
 
-
-/* ----------------------------------------------------------------
-   STATE
-   ---------------------------------------------------------------- */
 let S = {
-  phase:        'splash',
-  codename:     '',
-  currentQ:     0,
-  results:      Array(QUESTIONS.length).fill(null),  // null | 'correct' | 'skipped'
-  firstTry:     Array(QUESTIONS.length).fill(null),  // null | true | false
-  wrongAttempts: 0,
-  startTime:    null,
-  endTime:      null
+  phase:        'splash',
+  codename:     '',
+  currentQ:     0,
+  results:      Array(QUESTIONS.length).fill(null),
+  firstTry:     Array(QUESTIONS.length).fill(null),
+  wrongAttempts: 0,
+  startTime:    null,
+  endTime:      null
 };
 
-/* ----------------------------------------------------------------
-   BOOT
-   ---------------------------------------------------------------- */
 document.getElementById('doc-title').textContent = CONFIG.title;
-document.getElementById('spl-title').textContent  = CONFIG.title;
-document.getElementById('spl-sub').textContent    = CONFIG.subtitle;
-document.getElementById('spl-credit').textContent = CONFIG.teacher + '  ·  ' + CONFIG.subject;
+document.getElementById('spl-title').textContent  = CONFIG.title;
+document.getElementById('spl-sub').textContent    = CONFIG.subtitle;
+document.getElementById('spl-credit').textContent = CONFIG.teacher + '  ·  ' + CONFIG.subject;
 
-// Build progress track segments (inside screen-question — DOM is always present)
 const track = document.getElementById('p-track');
 for (let i = 0; i < QUESTIONS.length; i++) {
-  const seg = document.createElement('div');
-  seg.className = 'p-seg';
-  seg.id = 'seg' + i;
-  track.appendChild(seg);
+  const seg = document.createElement('div');
+  seg.className = 'p-seg';
+  seg.id = 'seg' + i;
+  track.appendChild(seg);
 }
 
-// Check for saved progress
 const saved = loadState();
 if (saved && saved.phase === 'question' && saved.currentQ > 0) {
-  document.getElementById('resume-btn').style.display = 'block';
+  document.getElementById('resume-btn').style.display = 'block';
 }
 
-/* ----------------------------------------------------------------
-   SCREEN MANAGEMENT
-   ---------------------------------------------------------------- */
 function showScreen(name) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const el = document.getElementById('screen-' + name);
-  if (!el) return;
-  el.style.animation = 'none';
-  el.offsetHeight; // trigger reflow
-  el.style.animation = '';
-  el.classList.add('active');
-  document.getElementById('fab-reset').style.display = (name === 'question') ? 'block' : 'none';
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('screen-' + name);
+  if (!el) return;
+  el.style.animation = 'none';
+  el.offsetHeight;
+  el.style.animation = '';
+  el.classList.add('active');
+  document.getElementById('fab-reset').style.display = (name === 'question') ? 'block' : 'none';
 }
 
-/* ----------------------------------------------------------------
-   SPLASH ACTIONS
-   ---------------------------------------------------------------- */
 function startFresh() {
-  clearState();
-  S = {
-    phase: 'codename', codename: '', currentQ: 0,
-    results:  Array(QUESTIONS.length).fill(null),
-    firstTry: Array(QUESTIONS.length).fill(null),
-    wrongAttempts: 0, startTime: null, endTime: null
-  };
-  showScreen('codename');
-  setTimeout(() => document.getElementById('codename-input').focus(), 120);
+  clearState();
+  S = {
+    phase: 'codename', codename: '', currentQ: 0,
+    results:  Array(QUESTIONS.length).fill(null),
+    firstTry: Array(QUESTIONS.length).fill(null),
+    wrongAttempts: 0, startTime: null, endTime: null
+  };
+  showScreen('codename');
+  setTimeout(() => document.getElementById('codename-input').focus(), 120);
 }
 
 function resumeMission() {
-  const sv = loadState();
-  if (sv) { S = sv; updateTrack(); showQuestion(S.currentQ); }
-  else startFresh();
+  const sv = loadState();
+  if (sv) { S = sv; updateTrack(); showQuestion(S.currentQ); }
+  else startFresh();
 }
 
-/* ----------------------------------------------------------------
-   CODENAME
-   ---------------------------------------------------------------- */
 function submitCodename() {
-  const inp = document.getElementById('codename-input');
-  const raw = inp.value.trim();
-  if (!raw) {
-    inp.style.borderColor = 'var(--red)';
-    inp.placeholder = 'Please enter a codename first!';
-    setTimeout(() => {
-      inp.style.borderColor = '';
-      inp.placeholder = 'e.g.  PIXEL  ·  SHADOW  ·  ACE';
-    }, 1600);
-    return;
-  }
-  S.codename   = raw.toUpperCase().slice(0, 18);
-  S.phase      = 'question';
-  S.startTime  = Date.now();
-  saveState();
-  showQuestion(0);
+  const inp = document.getElementById('codename-input');
+  const raw = inp.value.trim();
+  if (!raw) {
+    inp.style.borderColor = 'var(--red)';
+    inp.placeholder = 'Please enter a codename first!';
+    setTimeout(() => {
+      inp.style.borderColor = '';
+      inp.placeholder = 'e.g.  PIXEL  ·  SHADOW  ·  ACE';
+    }, 1600);
+    return;
+  }
+  S.codename   = raw.toUpperCase().slice(0, 18);
+  S.phase      = 'question';
+  S.startTime  = Date.now();
+  saveState();
+  showQuestion(0);
 }
 
-/* ----------------------------------------------------------------
-   QUESTION DISPLAY
-   ---------------------------------------------------------------- */
 function showQuestion(idx) {
-  S.currentQ     = idx;
-  S.wrongAttempts = 0;
-  const q = QUESTIONS[idx];
+  S.currentQ      = idx;
+  S.wrongAttempts = 0;
+  const q = QUESTIONS[idx];
 
-  document.getElementById('q-count').textContent  = (idx + 1) + ' / ' + QUESTIONS.length;
-  document.getElementById('room-badge').textContent = 'Room ' + (idx + 1) + ' — ' + q.room;
-  document.getElementById('q-text').textContent   = q.question;
+  document.getElementById('q-count').textContent    = (idx + 1) + ' / ' + QUESTIONS.length;
+  document.getElementById('room-badge').textContent = 'Room ' + (idx + 1) + ' — ' + q.room;
+  document.getElementById('q-text').textContent     = q.question;
 
-  // Build choice buttons
-  const cont = document.getElementById('choices');
-  cont.innerHTML = '';
-  const LETTERS = ['A','B','C','D','E'];
-  q.choices.forEach((choice, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'choice-btn';
-    btn.id = 'c' + i;
-    btn.innerHTML = '<span class="letter">' + LETTERS[i] + '</span><span>' + choice + '</span>';
-    btn.onclick = () => pick(i);
-    cont.appendChild(btn);
-  });
+  const cont = document.getElementById('choices');
+  cont.innerHTML = '';
+  const LETTERS = ['A','B','C','D','E'];
+  q.choices.forEach((choice, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.id = 'c' + i;
+    btn.innerHTML = '<span class="letter">' + LETTERS[i] + '</span><span>' + choice + '</span>';
+    btn.onclick = () => pick(i);
+    cont.appendChild(btn);
+  });
 
-  // Reset feedback
-  const hb = document.getElementById('hint-box');
-  hb.className  = 'fb fb-hint';
-  hb.style.borderLeftColor = '';
-  hb.style.color = '';
-  document.getElementById('ok-box').className = 'fb fb-ok';
-  document.getElementById('skip-btn').style.display = 'none';
+  const hb = document.getElementById('hint-box');
+  hb.className  = 'fb fb-hint';
+  hb.style.borderLeftColor = '';
+  hb.style.color = '';
+  document.getElementById('ok-box').className = 'fb fb-ok';
+  document.getElementById('skip-btn').style.display = 'none';
 
-  updateTrack();
-  showScreen('question');
-  saveState();
+  updateTrack();
+  showScreen('question');
+  saveState();
 }
 
-/* ----------------------------------------------------------------
-   ANSWER SELECTION
-   ---------------------------------------------------------------- */
 function pick(choiceIdx) {
-  const q    = QUESTIONS[S.currentQ];
-  const btns = document.querySelectorAll('.choice-btn');
-  btns.forEach(b => { b.disabled = true; });
-
-  if (choiceIdx === q.answer) {
-    onCorrect(choiceIdx);
-  } else {
-    onWrong(choiceIdx, btns);
-  }
+  const q    = QUESTIONS[S.currentQ];
+  const btns = document.querySelectorAll('.choice-btn');
+  btns.forEach(b => { b.disabled = true; });
+  if (choiceIdx === q.answer) onCorrect(choiceIdx);
+  else onWrong(choiceIdx, btns);
 }
 
 function onCorrect(ci) {
-  const idx = S.currentQ;
-  S.results[idx]  = 'correct';
-  S.firstTry[idx] = (S.wrongAttempts === 0);
-
-  document.getElementById('c' + ci).classList.add('correct');
-  document.getElementById('ok-box').className = 'fb fb-ok show';
-  document.getElementById('seg' + idx).className = 'p-seg unlocked';
-
-  // green flash
-  const fl = document.getElementById('flash');
-  fl.classList.add('on');
-  setTimeout(() => fl.classList.remove('on'), 280);
-
-  saveState();
-  setTimeout(() => {
-    const next = idx + 1;
-    if (next < QUESTIONS.length) showQuestion(next);
-    else showResults();
-  }, 1550);
+  const idx = S.currentQ;
+  S.results[idx]  = 'correct';
+  S.firstTry[idx] = (S.wrongAttempts === 0);
+  document.getElementById('c' + ci).classList.add('correct');
+  document.getElementById('ok-box').className = 'fb fb-ok show';
+  document.getElementById('seg' + idx).className = 'p-seg unlocked';
+  const fl = document.getElementById('flash');
+  fl.classList.add('on');
+  setTimeout(() => fl.classList.remove('on'), 280);
+  saveState();
+  setTimeout(() => {
+    const next = idx + 1;
+    if (next < QUESTIONS.length) showQuestion(next);
+    else showResults();
+  }, 1550);
 }
 
 function onWrong(ci, btns) {
-  S.wrongAttempts++;
-  document.getElementById('c' + ci).classList.add('wrong');
-
-  const hb = document.getElementById('hint-box');
-  hb.textContent = '💡  Hint: ' + QUESTIONS[S.currentQ].hint;
-  hb.className   = 'fb fb-hint show';
-
-  setTimeout(() => {
-    btns.forEach(b => { b.disabled = false; b.classList.remove('wrong'); });
-  }, 480);
-
-  if (S.wrongAttempts >= 2) {
-    document.getElementById('skip-btn').style.display = 'block';
-  }
+  S.wrongAttempts++;
+  document.getElementById('c' + ci).classList.add('wrong');
+  const hb = document.getElementById('hint-box');
+  hb.textContent = '💡  Hint: ' + QUESTIONS[S.currentQ].hint;
+  hb.className   = 'fb fb-hint show';
+  setTimeout(() => {
+    btns.forEach(b => { b.disabled = false; b.classList.remove('wrong'); });
+  }, 480);
+  if (S.wrongAttempts >= 2) {
+    document.getElementById('skip-btn').style.display = 'block';
+  }
 }
 
-/* ----------------------------------------------------------------
-   RESET CURRENT QUESTION
-   ---------------------------------------------------------------- */
 function resetQ() {
-  S.wrongAttempts = 0;
-  document.querySelectorAll('.choice-btn').forEach(b => {
-    b.disabled = false;
-    b.className = 'choice-btn';
-  });
-  const hb = document.getElementById('hint-box');
-  hb.className = 'fb fb-hint';
-  hb.style.borderLeftColor = '';
-  hb.style.color = '';
-  document.getElementById('skip-btn').style.display = 'none';
+  S.wrongAttempts = 0;
+  document.querySelectorAll('.choice-btn').forEach(b => {
+    b.disabled = false;
+    b.className = 'choice-btn';
+  });
+  const hb = document.getElementById('hint-box');
+  hb.className = 'fb fb-hint';
+  hb.style.borderLeftColor = '';
+  hb.style.color = '';
+  document.getElementById('skip-btn').style.display = 'none';
 }
 
-/* ----------------------------------------------------------------
-   SKIP QUESTION
-   ---------------------------------------------------------------- */
 function skipQ() {
-  const idx = S.currentQ;
-  const q   = QUESTIONS[idx];
-
-  S.results[idx]  = 'skipped';
-  S.firstTry[idx] = false;
-
-  document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
-  document.getElementById('c' + q.answer).classList.add('revealed');
-
-  const hb = document.getElementById('hint-box');
-  hb.textContent = '🔓  The correct answer was: ' + q.choices[q.answer];
-  hb.className = 'fb fb-hint show';
-  hb.style.borderLeftColor = 'var(--amber)';
-  hb.style.color = 'var(--amber)';
-
-  document.getElementById('seg' + idx).className = 'p-seg skipped';
-  saveState();
-
-  setTimeout(() => {
-    const next = idx + 1;
-    if (next < QUESTIONS.length) showQuestion(next);
-    else showResults();
-  }, 2400);
+  const idx = S.currentQ;
+  const q   = QUESTIONS[idx];
+  S.results[idx]  = 'skipped';
+  S.firstTry[idx] = false;
+  document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+  document.getElementById('c' + q.answer).classList.add('revealed');
+  const hb = document.getElementById('hint-box');
+  hb.textContent = '🔓  The correct answer was: ' + q.choices[q.answer];
+  hb.className = 'fb fb-hint show';
+  hb.style.borderLeftColor = 'var(--amber)';
+  hb.style.color = 'var(--amber)';
+  document.getElementById('seg' + idx).className = 'p-seg skipped';
+  saveState();
+  setTimeout(() => {
+    const next = idx + 1;
+    if (next < QUESTIONS.length) showQuestion(next);
+    else showResults();
+  }, 2400);
 }
 
-/* ----------------------------------------------------------------
-   PROGRESS TRACK
-   ---------------------------------------------------------------- */
 function updateTrack() {
-  for (let i = 0; i < QUESTIONS.length; i++) {
-    const seg = document.getElementById('seg' + i);
-    if (!seg) continue;
-    if      (S.results[i] === 'correct')  seg.className = 'p-seg unlocked';
-    else if (S.results[i] === 'skipped')  seg.className = 'p-seg skipped';
-    else if (i === S.currentQ)            seg.className = 'p-seg current';
-    else                                  seg.className = 'p-seg';
-  }
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const seg = document.getElementById('seg' + i);
+    if (!seg) continue;
+    if      (S.results[i] === 'correct')  seg.className = 'p-seg unlocked';
+    else if (S.results[i] === 'skipped')  seg.className = 'p-seg skipped';
+    else if (i === S.currentQ)            seg.className = 'p-seg current';
+    else                                  seg.className = 'p-seg';
+  }
 }
 
-/* ----------------------------------------------------------------
-   RESULTS
-   ---------------------------------------------------------------- */
 function showResults() {
-  S.endTime = Date.now();
-  S.phase   = 'results';
-  saveState();
+  S.endTime = Date.now();
+  S.phase   = 'results';
+  saveState();
 
-  const total   = QUESTIONS.length;
-  const correct = S.results.filter(r => r === 'correct').length;
-  const skipped = S.results.filter(r => r === 'skipped').length;
-  const elapsed = S.endTime - S.startTime;
+  const total   = QUESTIONS.length;
+  const correct = S.results.filter(r => r === 'correct').length;
+  const skipped = S.results.filter(r => r === 'skipped').length;
+  const elapsed = S.endTime - S.startTime;
 
-  // Headline
-  let headline, hColor;
-  if (correct === total) {
-    headline = '🏆  MISSION COMPLETE';    hColor = 'var(--green)';
-  } else if (correct >= Math.round(total * 0.8)) {
-    headline = '✅  MISSION SUCCESS';     hColor = 'var(--cyan-hi)';
-  } else if (correct >= Math.round(total * 0.6)) {
-    headline = '⚠️  PARTIALLY UNLOCKED'; hColor = 'var(--amber)';
-  } else {
-    headline = '🔒  MISSION INCOMPLETE';  hColor = 'var(--red)';
-  }
+  let headline, hColor;
+  if (correct === total) {
+    headline = '🏆  MISSION COMPLETE';    hColor = 'var(--green)';
+  } else if (correct >= Math.round(total * 0.8)) {
+    headline = '✅  MISSION SUCCESS';     hColor = 'var(--cyan-hi)';
+  } else if (correct >= Math.round(total * 0.6)) {
+    headline = '⚠️  PARTIALLY UNLOCKED'; hColor = 'var(--amber)';
+  } else {
+    headline = '🔒  MISSION INCOMPLETE';  hColor = 'var(--red)';
+  }
 
-  document.getElementById('res-headline').textContent = headline;
-  document.getElementById('res-headline').style.color = hColor;
-  document.getElementById('res-agent').textContent = 'Agent: ' + S.codename;
-  document.getElementById('res-footer').textContent =
-    CONFIG.teacher + '  ·  ' + CONFIG.subject + '  ·  ' + new Date().toLocaleDateString();
+  document.getElementById('res-headline').textContent = headline;
+  document.getElementById('res-headline').style.color = hColor;
+  document.getElementById('res-agent').textContent    = 'Agent: ' + S.codename;
+  document.getElementById('res-footer').textContent   =
+    CONFIG.teacher + '  ·  ' + CONFIG.subject + '  ·  ' + new Date().toLocaleDateString();
 
-  document.getElementById('res-score').textContent = correct + ' / ' + total;
-  document.getElementById('res-stars').textContent = calcStars(correct, total);
-  document.getElementById('st-time').textContent   = fmtTime(elapsed);
-  document.getElementById('st-ok').textContent     = correct;
-  document.getElementById('st-skip').textContent   = skipped;
+  document.getElementById('res-score').textContent = correct + ' / ' + total;
+  document.getElementById('res-stars').textContent = calcStars(correct, total);
+  document.getElementById('st-time').textContent   = fmtTime(elapsed);
+  document.getElementById('st-ok').textContent     = correct;
+  document.getElementById('st-skip').textContent   = skipped;
 
-  // Results grid with staggered reveal
-  const grid = document.getElementById('res-grid');
-  grid.innerHTML = '';
-  S.results.forEach((r, i) => {
-    const cell = document.createElement('div');
-    const cls  = r === 'correct' ? 'unlocked' : r === 'skipped' ? 'skipped' : 'pending';
-    const icon = r === 'correct' ? '🔓' : r === 'skipped' ? '🔒' : '—';
-    cell.className = 'r-cell ' + cls;
-    cell.innerHTML = '<div class="rn">#' + (i+1) + '</div><div class="ri">' + icon + '</div>';
-    cell.title = QUESTIONS[i].room;
-    cell.style.opacity   = '0';
-    cell.style.transform = 'scale(0.75)';
-    setTimeout(() => {
-      cell.style.transition = 'all 0.28s';
-      cell.style.opacity    = '1';
-      cell.style.transform  = 'scale(1)';
-    }, 40 + i * 55);
-    grid.appendChild(cell);
-  });
+  const grid = document.getElementById('res-grid');
+  grid.innerHTML = '';
+  S.results.forEach((r, i) => {
+    const cell = document.createElement('div');
+    const cls  = r === 'correct' ? 'unlocked' : r === 'skipped' ? 'skipped' : 'pending';
+    const icon = r === 'correct' ? '🔓' : r === 'skipped' ? '🔒' : '—';
+    cell.className = 'r-cell ' + cls;
+    cell.innerHTML = '<div class="rn">#' + (i+1) + '</div><div class="ri">' + icon + '</div>';
+    cell.title = QUESTIONS[i].room;
+    cell.style.opacity   = '0';
+    cell.style.transform = 'scale(0.75)';
+    setTimeout(() => {
+      cell.style.transition = 'all 0.28s';
+      cell.style.opacity    = '1';
+      cell.style.transform  = 'scale(1)';
+    }, 40 + i * 55);
+    grid.appendChild(cell);
+  });
 
-  showScreen('results');
+  showScreen('results');
 }
 
 function calcStars(correct, total) {
-  const p = correct / total;
-  if (p === 1)    return '★★★★★';
-  if (p >= 0.9)   return '★★★★☆';
-  if (p >= 0.75)  return '★★★☆☆';
-  if (p >= 0.55)  return '★★☆☆☆';
-  return '★☆☆☆☆';
+  const p = correct / total;
+  if (p === 1)    return '★★★★★';
+  if (p >= 0.9)   return '★★★★☆';
+  if (p >= 0.75)  return '★★★☆☆';
+  if (p >= 0.55)  return '★★☆☆☆';
+  return '★☆☆☆☆';
 }
 
 function fmtTime(ms) {
-  const s = Math.floor(ms / 1000);
-  const m = Math.floor(s / 60);
-  return m > 0 ? m + 'm ' + (s % 60) + 's' : s + 's';
+  const s = Math.floor(ms / 1000);
+  const m = Math.floor(s / 60);
+  return m > 0 ? m + 'm ' + (s % 60) + 's' : s + 's';
 }
 
-/* ----------------------------------------------------------------
-   RESET / MODAL
-   ---------------------------------------------------------------- */
 function confirmReset() { document.getElementById('modal-reset').classList.add('show'); }
-function closeModal()    { document.getElementById('modal-reset').classList.remove('show'); }
-function fullReset()     { closeModal(); clearState(); location.reload(); }
+function closeModal()    { document.getElementById('modal-reset').classList.remove('show'); }
+function fullReset()     { closeModal(); clearState(); location.reload(); }
 
-/* ----------------------------------------------------------------
-   LOCAL STORAGE
-   ---------------------------------------------------------------- */
 function saveState() {
-  try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(S)); } catch(e) {}
+  try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(S)); } catch(e) {}
 }
 function loadState() {
-  try {
-    const r = localStorage.getItem(CONFIG.storageKey);
-    return r ? JSON.parse(r) : null;
-  } catch(e) { return null; }
+  try {
+    const r = localStorage.getItem(CONFIG.storageKey);
+    return r ? JSON.parse(r) : null;
+  } catch(e) { return null; }
 }
 function clearState() {
-  try { localStorage.removeItem(CONFIG.storageKey); } catch(e) {}
-}
-
-</script>
-</body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
-Here is my first version as a review of second semester with my seventh graders:
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="doc-title">Escape Room</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<style>
-/* ===========================================================
-   DESIGN SYSTEM
-   =========================================================== */
-:root {
-  --bg:        #060912;
-  --bg-card:   rgba(10, 22, 44, 0.97);
-  --border:    rgba(0, 220, 255, 0.18);
-  --cyan:      #00dcff;
-  --cyan-hi:   #70efff;
-  --amber:     #ffb700;
-  --green:     #00ff88;
-  --red:       #ff3860;
-  --text:      #b8d0e8;
-  --text-hi:   #e8f4ff;
-  --text-dim:  #4a6a8a;
-  --glow-c:    0 0 18px rgba(0,220,255,0.35);
-  --glow-g:    0 0 18px rgba(0,255,136,0.4);
-  --glow-r:    0 0 18px rgba(255,56,96,0.4);
-  --glow-a:    0 0 18px rgba(255,183,0,0.4);
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Share Tech Mono', monospace;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow-x: hidden;
-  background-image:
-    linear-gradient(rgba(0,220,255,0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,220,255,0.035) 1px, transparent 1px);
-  background-size: 52px 52px;
-}
-/* scanline overlay */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.04) 3px, rgba(0,0,0,0.04) 4px);
-  pointer-events: none;
-  z-index: 9999;
-}
-
-/* ===========================================================
-   SCREEN SYSTEM
-   =========================================================== */
-.screen { display: none; width: 100%; max-width: 680px; padding: 24px 20px; margin: 0 auto; }
-.screen.active { display: flex; flex-direction: column; animation: screenIn 0.38s ease; }
-@keyframes screenIn { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
-
-/* ===========================================================
-   TYPOGRAPHY
-   =========================================================== */
-.orb { font-family: 'Orbitron', sans-serif; }
-.glow { color: var(--cyan-hi); text-shadow: 0 0 12px rgba(112,239,255,0.55), 0 0 36px rgba(0,220,255,0.25); }
-
-/* ===========================================================
-   CARD
-   =========================================================== */
-.card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 30px 28px;
-  position: relative;
-  overflow: hidden;
-}
-.card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-}
-
-/* ===========================================================
-   BUTTONS
-   =========================================================== */
-.btn {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 13px 26px;
-  border: none;
-  border-radius: 7px;
-  cursor: pointer;
-  transition: all 0.18s;
-  text-transform: uppercase;
-  display: inline-block;
-}
-.btn-primary {
-  background: transparent;
-  border: 2px solid var(--cyan);
-  color: var(--cyan);
-}
-.btn-primary:hover { background: var(--cyan); color: var(--bg); box-shadow: var(--glow-c); }
-.btn-secondary {
-  background: transparent;
-  border: 1px solid var(--text-dim);
-  color: var(--text-dim);
-}
-.btn-secondary:hover { border-color: var(--text); color: var(--text); }
-.btn-danger {
-  background: transparent;
-  border: 1px solid var(--red);
-  color: var(--red);
-}
-.btn-danger:hover { background: var(--red); color: #fff; box-shadow: var(--glow-r); }
-.btn-amber {
-  background: transparent;
-  border: 1px solid var(--amber);
-  color: var(--amber);
-}
-.btn-amber:hover { background: var(--amber); color: var(--bg); box-shadow: var(--glow-a); }
-
-/* ===========================================================
-   PROGRESS TRACK
-   =========================================================== */
-.p-track { display: flex; gap: 3px; }
-.p-seg {
-  flex: 1; height: 7px;
-  background: rgba(0,220,255,0.1);
-  border-radius: 2px;
-  transition: background 0.3s, box-shadow 0.3s;
-}
-.p-seg.unlocked { background: var(--green); box-shadow: 0 0 8px rgba(0,255,136,0.45); }
-.p-seg.skipped  { background: var(--amber); box-shadow: 0 0 6px rgba(255,183,0,0.35); }
-.p-seg.current  { background: var(--cyan); box-shadow: 0 0 10px rgba(0,220,255,0.5); animation: blink 1s ease-in-out infinite alternate; }
-@keyframes blink { from { opacity:.55; } to { opacity:1; } }
-
-/* ===========================================================
-   CHOICE BUTTONS
-   =========================================================== */
-.choices { display: flex; flex-direction: column; gap: 10px; margin: 22px 0; }
-.choice-btn {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 13px 16px;
-  background: rgba(0,220,255,0.03);
-  border: 1px solid rgba(0,220,255,0.14);
-  border-radius: 8px;
-  color: var(--text);
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 0.93rem;
-  cursor: pointer;
-  text-align: left;
-  transition: border-color 0.14s, background 0.14s, transform 0.1s;
-  width: 100%;
-}
-.choice-btn:hover:not(:disabled) {
-  border-color: var(--cyan);
-  background: rgba(0,220,255,0.07);
-  color: var(--text-hi);
-  box-shadow: var(--glow-c);
-  transform: translateX(4px);
-}
-.letter {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--cyan);
-  min-width: 24px; height: 24px;
-  border: 1px solid rgba(0,220,255,0.4);
-  border-radius: 4px;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-}
-.choice-btn.correct  { border-color: var(--green) !important; background: rgba(0,255,136,0.09) !important; color: var(--green) !important; box-shadow: var(--glow-g) !important; }
-.choice-btn.correct .letter { border-color: var(--green); color: var(--green); }
-.choice-btn.wrong    { border-color: var(--red)   !important; background: rgba(255,56,96,0.09)   !important; color: var(--red)   !important; animation: shake 0.42s ease; }
-.choice-btn.wrong .letter   { border-color: var(--red);   color: var(--red);   }
-.choice-btn.revealed { border-color: var(--amber) !important; background: rgba(255,183,0,0.08)   !important; color: var(--amber) !important; }
-.choice-btn.revealed .letter{ border-color: var(--amber); color: var(--amber); }
-.choice-btn:disabled { cursor: not-allowed; opacity: 0.85; transform: none !important; }
-@keyframes shake {
-  0%,100%{ transform:translateX(0); }
-  20%{ transform:translateX(-7px); }
-  40%{ transform:translateX(7px);  }
-  60%{ transform:translateX(-4px); }
-  80%{ transform:translateX(4px);  }
-}
-
-/* ===========================================================
-   FEEDBACK
-   =========================================================== */
-.fb { padding: 11px 15px; border-radius: 6px; margin-top: 8px; font-size: 0.88rem; display: none; }
-.fb.show { display: block; }
-.fb-hint { background: rgba(255,183,0,0.07); border-left: 3px solid var(--amber); color: var(--amber); }
-.fb-ok   { background: rgba(0,255,136,0.07); border-left: 3px solid var(--green); color: var(--green); }
-
-/* ===========================================================
-   SPLASH
-   =========================================================== */
-.splash-wrap {
-  min-height: 100vh;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  text-align: center; padding: 40px 10px; width: 100%;
-}
-.lock-ico {
-  font-size: 5rem; margin-bottom: 22px;
-  filter: drop-shadow(0 0 22px rgba(0,220,255,0.5));
-  animation: float 3.2s ease-in-out infinite;
-}
-@keyframes float { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-10px); } }
-
-.splash-title {
-  font-size: clamp(2rem, 6vw, 3.6rem);
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  line-height: 1.05;
-  color: var(--cyan-hi);
-  text-shadow: 0 0 22px rgba(112,239,255,0.5), 0 0 55px rgba(0,220,255,0.2);
-  animation: glitch 5s steps(2) infinite;
-}
-@keyframes glitch {
-  0%,94%,100%{ text-shadow: 0 0 22px rgba(112,239,255,0.5), 0 0 55px rgba(0,220,255,0.2); }
-  95%{ text-shadow: -3px 0 var(--red), 3px 0 var(--cyan); transform: translateX(2px); }
-  96%{ text-shadow:  3px 0 var(--green), -3px 0 var(--red); transform: translateX(-2px); }
-  97%{ text-shadow: 0 0 22px rgba(112,239,255,0.5); transform: translateX(0); }
-}
-.splash-sub {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.28em;
-  color: var(--amber);
-  text-transform: uppercase;
-  margin: 8px 0 36px;
-}
-.badges { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
-.badge {
-  font-size: 0.75rem;
-  color: var(--text-dim);
-  border: 1px solid rgba(0,220,255,0.15);
-  border-radius: 100px;
-  padding: 5px 14px;
-}
-.badge span { color: var(--cyan); }
-
-/* ===========================================================
-   CODENAME SCREEN
-   =========================================================== */
-.code-input {
-  background: rgba(0,220,255,0.04);
-  border: 1px solid rgba(0,220,255,0.3);
-  border-radius: 7px;
-  color: var(--cyan-hi);
-  font-family: 'Orbitron', sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  padding: 14px 20px;
-  width: 100%;
-  text-align: center;
-  text-transform: uppercase;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.code-input::placeholder { font-weight: 400; font-size: 0.82rem; letter-spacing: 0.08em; color: var(--text-dim); }
-.code-input:focus { border-color: var(--cyan); box-shadow: var(--glow-c); }
-
-/* ===========================================================
-   QUESTION SCREEN – TOP BAR
-   =========================================================== */
-.top-bar { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 14px; padding-top: 4px; }
-.mission-lbl { font-family: 'Orbitron', sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 6px; }
-.q-counter   { font-family: 'Orbitron', sans-serif; font-size: 0.72rem; color: var(--text-dim); white-space: nowrap; padding-left: 12px; }
-
-.room-badge {
-  display: inline-block;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 0.63rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--amber);
-  border: 1px solid rgba(255,183,0,0.32);
-  border-radius: 100px;
-  padding: 4px 13px;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-.q-text { font-size: 1.07rem; color: var(--text-hi); line-height: 1.65; }
-
-/* ===========================================================
-   RESULTS
-   =========================================================== */
-.res-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  margin: 20px 0;
-}
-.r-cell {
-  aspect-ratio: 1;
-  border-radius: 8px;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  font-family: 'Orbitron', sans-serif;
-  border: 1px solid;
-  cursor: default;
-}
-.r-cell .rn { font-size: 0.6rem; opacity: 0.65; margin-bottom: 2px; }
-.r-cell .ri { font-size: 1.15rem; }
-.r-cell.unlocked { background: rgba(0,255,136,0.09); border-color: var(--green); color: var(--green); box-shadow: 0 0 8px rgba(0,255,136,0.18); }
-.r-cell.skipped  { background: rgba(255,56,96,0.09);  border-color: var(--red);   color: var(--red); }
-.r-cell.pending  { background: rgba(0,220,255,0.04);  border-color: rgba(0,220,255,0.1); color: var(--text-dim); }
-
-.score-big { font-family: 'Orbitron', sans-serif; font-size: 3.4rem; font-weight: 900; color: var(--cyan-hi); text-shadow: 0 0 28px rgba(0,220,255,0.35); text-align: center; }
-.score-lbl { text-align: center; font-size: 0.72rem; letter-spacing: 0.2em; color: var(--text-dim); text-transform: uppercase; margin-top: 4px; }
-.stars     { font-size: 1.8rem; text-align: center; margin: 14px 0; filter: drop-shadow(0 0 6px rgba(255,183,0,0.5)); }
-
-.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
-.stat-box  { background: rgba(0,220,255,0.04); border: 1px solid rgba(0,220,255,0.1); border-radius: 8px; padding: 14px 8px; text-align: center; }
-.stat-val  { font-family: 'Orbitron', sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--cyan-hi); }
-.stat-lbl  { font-size: 0.68rem; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
-
-.shot-banner {
-  background: linear-gradient(135deg, rgba(255,183,0,0.09), rgba(255,183,0,0.04));
-  border: 2px solid var(--amber);
-  border-radius: 10px;
-  padding: 18px 20px;
-  text-align: center;
-  margin: 22px 0;
-  animation: glow-pulse 2.2s ease-in-out infinite;
-}
-@keyframes glow-pulse { 0%,100%{ box-shadow:0 0 8px rgba(255,183,0,0.18); } 50%{ box-shadow:0 0 28px rgba(255,183,0,0.38); } }
-.shot-banner h3 { font-family: 'Orbitron', sans-serif; color: var(--amber); font-size: 0.95rem; letter-spacing: 0.1em; margin-bottom: 7px; }
-.shot-banner p  { font-size: 0.78rem; color: var(--text-dim); line-height: 1.7; }
-
-/* ===========================================================
-   FIXED UI
-   =========================================================== */
-#fab-reset {
-  position: fixed; bottom: 20px; right: 20px;
-  background: rgba(8,14,30,0.92);
-  border: 1px solid rgba(255,56,96,0.4);
-  border-radius: 8px;
-  color: var(--red);
-  font-family: 'Orbitron', sans-serif;
-  font-size: 0.62rem; letter-spacing: 0.1em;
-  padding: 10px 14px;
-  cursor: pointer; z-index: 500; display: none;
-  transition: all 0.18s; text-transform: uppercase;
-}
-#fab-reset:hover { background: rgba(255,56,96,0.14); box-shadow: var(--glow-r); }
-
-/* unlock flash */
-#flash {
-  position: fixed; inset: 0;
-  background: rgba(0,255,136,0.07);
-  pointer-events: none; z-index: 800;
-  opacity: 0; transition: opacity 0s;
-}
-#flash.on { opacity: 1; }
-
-/* ===========================================================
-   MODAL
-   =========================================================== */
-.modal-bg {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.82);
-  display: none; align-items: center; justify-content: center;
-  z-index: 900; backdrop-filter: blur(5px);
-}
-.modal-bg.show { display: flex; }
-.modal-box {
-  background: #08101f;
-  border: 1px solid var(--red);
-  border-radius: 14px;
-  padding: 32px;
-  max-width: 360px; width: 90%;
-  text-align: center;
-  box-shadow: var(--glow-r);
-}
-
-/* ===========================================================
-   HELPERS
-   =========================================================== */
-.row   { display: flex; gap: 10px; align-items: center; }
-.cen   { display: flex; align-items: center; justify-content: center; }
-.mt12  { margin-top: 12px; }
-.mt18  { margin-top: 18px; }
-.mt24  { margin-top: 24px; }
-.mb16  { margin-bottom: 16px; }
-.dim   { color: var(--text-dim); font-size: 0.82rem; }
-.tcen  { text-align: center; }
-
-/* ===========================================================
-   MOBILE
-   =========================================================== */
-@media (max-width: 500px) {
-  .card  { padding: 20px 16px; }
-  .choice-btn { font-size: 0.85rem; padding: 11px 12px; }
-  .res-grid   { grid-template-columns: repeat(4, 1fr); }
-  .stats-row  { grid-template-columns: repeat(2, 1fr); }
-  .splash-title { font-size: 1.85rem; }
-  .score-big  { font-size: 2.6rem; }
-}
-</style>
-</head>
-<body>
-
-<!-- FLASH OVERLAY -->
-<div id="flash"></div>
-
-<!-- RESET FAB -->
-<button id="fab-reset" onclick="confirmReset()">&#10227; Restart</button>
-
-<!-- ============================================================
-     MODAL — confirm restart
-     ============================================================ -->
-<div class="modal-bg" id="modal-reset">
-  <div class="modal-box">
-    <div style="font-size:2.4rem;margin-bottom:14px">&#9888;&#65039;</div>
-    <h2 class="orb glow" style="font-size:0.95rem;letter-spacing:0.1em;margin-bottom:10px">MISSION ABORT?</h2>
-    <p class="dim" style="margin-bottom:22px">All progress will be erased and you will start over. Are you sure?</p>
-    <div class="row cen" style="gap:14px">
-      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-      <button class="btn btn-danger"    onclick="fullReset()">Yes, Restart</button>
-    </div>
-  </div>
-</div>
-
-<!-- ============================================================
-     SCREEN: SPLASH
-     ============================================================ -->
-<div id="screen-splash" class="screen active">
-  <div class="splash-wrap">
-    <div class="lock-ico">&#128272;</div>
-    <h1 class="orb splash-title" id="spl-title">ESCAPE ROOM</h1>
-    <p class="splash-sub" id="spl-sub">Loading…</p>
-    <div class="badges">
-      <div class="badge"><span>20</span> Rooms</div>
-      <div class="badge">No Account Needed</div>
-      <div class="badge">Progress Saved Locally</div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:280px">
-      <button class="btn btn-primary" style="width:100%;padding:15px;font-size:0.85rem" onclick="startFresh()">&#9654; BEGIN MISSION</button>
-      <button class="btn btn-secondary" id="resume-btn" style="width:100%;display:none" onclick="resumeMission()">&#10227; RESUME MISSION</button>
-    </div>
-    <p class="dim mt18" id="spl-credit"></p>
-  </div>
-</div>
-
-<!-- ============================================================
-     SCREEN: CODENAME
-     ============================================================ -->
-<div id="screen-codename" class="screen">
-  <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%">
-    <div class="card" style="width:100%">
-      <div class="tcen mb16" style="margin-bottom:26px">
-        <div style="font-size:3rem;margin-bottom:12px">&#128373;&#65039;</div>
-        <h2 class="orb glow" style="font-size:1.1rem;letter-spacing:0.1em;margin-bottom:8px">AGENT IDENTIFICATION</h2>
-        <p class="dim">Enter a codename for your results screenshot.</p>
-        <p class="dim">No real name needed — just a fun nickname!</p>
-      </div>
-      <input
-        type="text"
-        id="codename-input"
-        class="code-input"
-        placeholder="e.g.  PIXEL  ·  SHADOW  ·  ACE"
-        maxlength="18"
-        autocomplete="off"
-        spellcheck="false"
-        onkeydown="if(event.key==='Enter') submitCodename()"
-      >
-      <button class="btn btn-primary mt18" style="width:100%" onclick="submitCodename()">PROCEED &#8594;</button>
-      <p class="dim tcen mt12" style="font-size:0.72rem">
-        &#128203; Your codename only appears on your results page. Nothing is sent anywhere.
-      </p>
-    </div>
-  </div>
-</div>
-
-<!-- ============================================================
-     SCREEN: QUESTION
-     ============================================================ -->
-<div id="screen-question" class="screen">
-
-  <!-- top bar -->
-  <div class="top-bar">
-    <div style="flex:1">
-      <div class="mission-lbl">Mission Progress</div>
-      <div class="p-track" id="p-track"></div>
-    </div>
-    <div class="q-counter orb" id="q-count">1 / 20</div>
-  </div>
-
-  <!-- question card -->
-  <div class="card" id="q-card">
-    <div class="room-badge" id="room-badge">Room 1</div>
-    <div class="q-text" id="q-text"></div>
-    <div class="choices" id="choices"></div>
-    <div class="fb fb-hint" id="hint-box"></div>
-    <div class="fb fb-ok"   id="ok-box">&#10003;&nbsp; ACCESS GRANTED — moving to next room…</div>
-  </div>
-
-  <!-- bottom controls -->
-  <div class="row mt18" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
-    <button class="btn btn-secondary" onclick="resetQ()" style="font-size:0.68rem;padding:10px 15px">
-      &#8635; Reset This Question
-    </button>
-    <button class="btn btn-amber" id="skip-btn" style="font-size:0.68rem;padding:10px 15px;display:none" onclick="skipQ()">
-      &#8594; Skip Room
-    </button>
-  </div>
-
-</div>
-
-<!-- ============================================================
-     SCREEN: RESULTS
-     ============================================================ -->
-<div id="screen-results" class="screen">
-  <div style="padding:16px 0 32px">
-
-    <div class="tcen" style="margin-bottom:18px">
-      <div class="orb dim" style="font-size:0.68rem;letter-spacing:0.28em;text-transform:uppercase;margin-bottom:10px">Mission Debrief</div>
-      <h1 class="orb" id="res-headline" style="font-size:1.65rem;margin-bottom:5px"></h1>
-      <p class="dim" id="res-agent"></p>
-    </div>
-
-    <div class="card">
-
-      <div class="score-big" id="res-score"></div>
-      <div class="score-lbl">ROOMS UNLOCKED</div>
-      <div class="stars"     id="res-stars"></div>
-
-      <div class="stats-row">
-        <div class="stat-box"><div class="stat-val" id="st-time">—</div><div class="stat-lbl">Time</div></div>
-        <div class="stat-box"><div class="stat-val" id="st-ok">—</div><div class="stat-lbl">Correct</div></div>
-        <div class="stat-box"><div class="stat-val" id="st-skip">—</div><div class="stat-lbl">Skipped</div></div>
-      </div>
-
-      <div class="orb dim" style="font-size:0.68rem;letter-spacing:0.14em;margin-bottom:10px">ROOM BREAKDOWN</div>
-      <div class="res-grid" id="res-grid"></div>
-
-      <div class="shot-banner">
-        <h3>&#128247; SCREENSHOT THIS PAGE NOW</h3>
-        <p>
-          Windows: <strong>Win + Shift + S</strong> or Snipping Tool<br>
-          Mac: <strong>Cmd + Shift + 4</strong><br>
-          Chromebook: <strong>Ctrl + Shift + Show Windows key</strong>
-        </p>
-      </div>
-
-      <button class="btn btn-primary" style="width:100%" onclick="confirmReset()">&#10227; Play Again</button>
-    </div>
-
-    <p class="dim tcen mt18" id="res-footer" style="font-size:0.72rem"></p>
-
-  </div>
-</div>
-
-<!-- ============================================================
-     ============================================================
-     JAVASCRIPT
-     ============================================================
-     ============================================================ -->
-<script>
-
-/* ================================================================
-   🔧 TEACHER CONFIGURATION ZONE
-   Edit ONLY this section to customize your escape room each year.
-   Everything below the dashed line is game logic — leave it alone
-   unless you know JavaScript!
-   ================================================================ */
-
-const CONFIG = {
-  title:      "Operation: Code Breach",       // Big title on the splash screen
-  subtitle:   "Q3 & Q4 Mission Review",        // Your unit or topic name
-  teacher:    "Mr. Grindstaff",               // Your name (shows on results)
-  subject:    "Blue Valley 229  |  CS",        // Course / school (shows on results)
-  storageKey: "bv229_q3q4_v1"                  // ← Change the version number (v1→v2 etc.)
-                                               //   whenever you want a fresh start for everyone
-};
-
-/*
-  QUESTIONS — 20 entries, one per room.
-
-  Each question needs:
-    room     : string   — flavor name displayed in the badge (keep it fun!)
-    question : string   — the actual question text
-    choices  : string[] — 2 to 4 answer options (the array can have 2, 3, or 4 items)
-    answer   : number   — INDEX of the correct choice (0 = first, 1 = second, etc.)
-    hint     : string   — shown after a wrong attempt to nudge students in the right direction
-*/
-
-const QUESTIONS = [
-  {
-    room:     "IPO Interrogation Room",
-    question: "In our 'Concept First' approach, what does the 'I' in IPO stand for when a Sphero Bolt+ hits a wall?",
-    choices:  ["Instruction", "Input", "Iteration", "Internal"],
-    answer:   1,
-    hint:     "Think about what triggers the robot to react. 🤖"
-  },
-  {
-    room:     "AI Ethics Lab",
-    question: "Which of these best describes 'Responsible Use' when using a Large Language Model (AI) for a school assignment?",
-    choices:  [
-      "Copying and pasting the first result directly into your Google Site.",
-      "Letting the AI write the entire essay while you do something else.",
-      "Using AI as a co-pilot to help brainstorm and refine your own original ideas.",
-      "Avoiding AI entirely because it is never allowed."
-    ],
-    answer:   2,
-    hint:     "Think about the Human-in-the-Loop philosophy. 🧑‍✈️"
-  },
-  {
-    room:     "Screenshot Sector",
-    question: "On our Mac Desktops, where is the best place to find your screenshots before you upload them to your Google Site?",
-    choices:  ["The Desktop folder", "The Applications folder", "The Trash Can", "Inside the System Settings"],
-    answer:   0,
-    hint:     "It's the default location on the macOS desktop environment. 🖥️"
-  },
-  {
-    room:     "Signal Station",
-    question: "When programming the Sphero 'Follow the Leader' mission, which technology allows the robots to talk to each other?",
-    choices:  ["Fiber Optic Cables", "Ultrasonic Sound Waves", "Manual Remote Control", "Infrared (IR) Broadcasting"],
-    answer:   3,
-    hint:     "It's a type of wireless communication also found in TV remotes. 📡"
-  },
-  {
-    room:     "Bottleneck Base",
-    question: "In the 'Blue Valley Bottleneck' challenge, what was the primary goal of the 'Architect'?",
-    choices:  [
-      "To build a 3D model of the school out of cardboard.",
-      "To simulate and solve traffic flow problems in the hallways.",
-      "To design a faster way to get to the lunchroom.",
-      "To program a robot to clean the floors."
-    ],
-    answer:   1,
-    hint:     "Think about how we manage movement in a crowded space. 🏫"
-  },
-  {
-    room:     "Algorithm Alley",
-    question: "What does a social media 'Engagement Score' primarily measure?",
-    choices:  [
-      "How likely a user is to interact with or watch a piece of content.",
-      "The factual accuracy of a news story.",
-      "The number of typos in a post.",
-      "How much money the user has in their bank account."
-    ],
-    answer:   0,
-    hint:     "It looks at how much time and interaction a post gets. 📱"
-  },
-  {
-    room:     "Process Passage",
-    question: "In the 'Hungry Sphero' challenge, what represents the 'Process' in the IPO model?",
-    choices:  [
-      "The color of the Sphero's LED lights.",
-      "The floor of the classroom.",
-      "The code logic that decides how the robot should move.",
-      "The physical battery inside the robot."
-    ],
-    answer:   2,
-    hint:     "It's what happens between sensing an object and moving toward it. ⚙️"
-  },
-  {
-    room:     "Emoji Embassy",
-    question: "Which term describes a 'state of emotional confusion' caused by too many misinterpreted digital icons?",
-    choices:  ["Digital Burnout", "Icon Overload", "Pixel Fatigue", "Emojically Damaged"],
-    answer:   3,
-    hint:     "Mr. Grindstaff coined this term specifically for our class. 😵"
-  },
-  {
-    room:     "Echo Chamber",
-    question: "In the 'Rating Trap' simulation, how can 'Bias' affect your social media feed?",
-    choices:  [
-      "It makes your internet connection run much slower.",
-      "It can create an 'echo chamber' where you only see things you agree with.",
-      "It automatically deletes your account for mean comments.",
-      "It forces you to see every post from friends in order."
-    ],
-    answer:   1,
-    hint:     "Think about whether you see a variety of views or just one side. 🔁"
-  },
-  {
-    room:     "Portfolio Plaza",
-    question: "What is the primary purpose of your 'Portfolio' Google Site in this class?",
-    choices:  [
-      "To host a private server for games.",
-      "To replace the need for talking to the teacher.",
-      "To document and showcase your projects and growth.",
-      "To practice typing as fast as possible."
-    ],
-    answer:   2,
-    hint:     "Think about where you store your 'evidence' of learning. 📂"
-  },
-  {
-    room:     "Decomp Den",
-    question: "Which part of Computational Thinking involves breaking a big problem into smaller, manageable parts?",
-    choices:  ["Pattern Recognition", "Abstraction", "Algorithm Design", "Decomposition"],
-    answer:   3,
-    hint:     "Think about 'taking it apart' piece by piece. 🧩"
-  },
-  {
-    room:     "Protocol 404",
-    question: "In our 'Protocol 404' missions, what does 'Conditional Logic' usually look like in code?",
-    choices:  ["Infinite Loops", "Variable Assignments", "Print Statements", "If-Then-Else statements"],
-    answer:   3,
-    hint:     "It involves making a choice based on a situation. 🔀"
-  },
-  {
-    room:     "Real World Archive",
-    question: "What is a 'Real World Algorithm'?",
-    choices:  [
-      "A special type of computer monitor.",
-      "A mathematical formula only scientists use.",
-      "A step-by-step set of instructions to complete a daily task.",
-      "A virus that infects your smartphone."
-    ],
-    answer:   2,
-    hint:     "Think about your DoorDash or Food Prep challenges. 🍕"
-  },
-  {
-    room:     "History Hub",
-    question: "In our 'History of Computing' project, who is often credited with designing the 19th-century 'Analytical Engine'?",
-    choices:  ["Steve Jobs", "Charles Babbage", "Elon Musk", "Bill Gates"],
-    answer:   1,
-    hint:     "Think back to the 'Babbage to Bots' project. ⚙️"
-  },
-  {
-    room:     "Citizenship Checkpoint",
-    question: "Why is 'Digital Citizenship' refreshed every quarter in our class?",
-    choices:  [
-      "Because we forgot we already did it.",
-      "To make sure everyone has the same score in Typing.com.",
-      "To learn how to hack into other accounts.",
-      "To ensure we use technology safely, ethically, and kindly."
-    ],
-    answer:   3,
-    hint:     "Think about how your online actions affect your future. 🌐"
-  },
-  {
-    room:     "Output Observatory",
-    question: "In the 'Sphero Driver's Test,' what is an example of an 'Output'?",
-    choices:  [
-      "The robot spinning 360 degrees.",
-      "A student pressing 'Start'.",
-      "The Bluetooth connection signal.",
-      "The low-battery warning on the iPad."
-    ],
-    answer:   0,
-    hint:     "What does the robot physically DO as a result of the code? 🔄"
-  },
-  {
-    room:     "Device Division",
-    question: "What is the primary difference between a Mac Desktop and a mobile device (like a phone)?",
-    choices:  [
-      "Phones are the only devices that can connect to the internet.",
-      "Desktops do not use any electricity.",
-      "Desktops allow for complex multitasking and visible file management.",
-      "Desktops are designed to be carried in your pocket."
-    ],
-    answer:   2,
-    hint:     "Think about multitasking and file management. 💻"
-  },
-  {
-    room:     "Co-Pilot Command",
-    question: "In the 'Phobia Problem' project, why did we refer to the AI as a 'Co-Pilot' rather than the 'Pilot'?",
-    choices:  [
-      "Because AI makes too many mistakes to be a Pilot.",
-      "Because the human student is the 'Pilot' who makes the final decisions.",
-      "Because 'Co-Pilot' is a faster way to say 'AI'.",
-      "Because the project was about airplanes."
-    ],
-    answer:   1,
-    hint:     "Think about our 'Human-in-the-Loop' philosophy. 🧑‍✈️"
-  },
-  {
-    room:     "Traffic Terminal",
-    question: "Which Quarter 4 project focused on solving hallway congestion using data?",
-    choices:  ["Hungry Sphero Challenge", "Agent Escape Room", "Social Media Safe Ride", "The Blue Valley Bottleneck"],
-    answer:   3,
-    hint:     "It involved observing and predicting traffic patterns. 🚶"
-  },
-  {
-    room:     "The Fourth R Room",
-    question: "What is the 'Fourth R' that Mr. Grindstaff emphasizes in our classroom?",
-    choices:  ["Relationships", "Robotics", "Rectangle", "Requirements"],
-    answer:   0,
-    hint:     "It's about how we treat each other — it comes before content every time. ❤️"
-  }
-];
-
-/* ================================================================
-   END OF TEACHER CONFIGURATION ZONE
-   ↓ Game logic below — safe to leave as-is ↓
-   ================================================================ */
-
-
-/* ----------------------------------------------------------------
-   STATE
-   ---------------------------------------------------------------- */
-let S = {
-  phase:        'splash',
-  codename:     '',
-  currentQ:     0,
-  results:      Array(QUESTIONS.length).fill(null),  // null | 'correct' | 'skipped'
-  firstTry:     Array(QUESTIONS.length).fill(null),  // null | true | false
-  wrongAttempts: 0,
-  startTime:    null,
-  endTime:      null
-};
-
-/* ----------------------------------------------------------------
-   BOOT
-   ---------------------------------------------------------------- */
-document.getElementById('doc-title').textContent = CONFIG.title;
-document.getElementById('spl-title').textContent  = CONFIG.title;
-document.getElementById('spl-sub').textContent    = CONFIG.subtitle;
-document.getElementById('spl-credit').textContent = CONFIG.teacher + '  ·  ' + CONFIG.subject;
-
-// Build progress track segments (inside screen-question — DOM is always present)
-const track = document.getElementById('p-track');
-for (let i = 0; i < QUESTIONS.length; i++) {
-  const seg = document.createElement('div');
-  seg.className = 'p-seg';
-  seg.id = 'seg' + i;
-  track.appendChild(seg);
-}
-
-// Check for saved progress
-const saved = loadState();
-if (saved && saved.phase === 'question' && saved.currentQ > 0) {
-  document.getElementById('resume-btn').style.display = 'block';
-}
-
-/* ----------------------------------------------------------------
-   SCREEN MANAGEMENT
-   ---------------------------------------------------------------- */
-function showScreen(name) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const el = document.getElementById('screen-' + name);
-  if (!el) return;
-  el.style.animation = 'none';
-  el.offsetHeight; // trigger reflow
-  el.style.animation = '';
-  el.classList.add('active');
-  document.getElementById('fab-reset').style.display = (name === 'question') ? 'block' : 'none';
-}
-
-/* ----------------------------------------------------------------
-   SPLASH ACTIONS
-   ---------------------------------------------------------------- */
-function startFresh() {
-  clearState();
-  S = {
-    phase: 'codename', codename: '', currentQ: 0,
-    results:  Array(QUESTIONS.length).fill(null),
-    firstTry: Array(QUESTIONS.length).fill(null),
-    wrongAttempts: 0, startTime: null, endTime: null
-  };
-  showScreen('codename');
-  setTimeout(() => document.getElementById('codename-input').focus(), 120);
-}
-
-function resumeMission() {
-  const sv = loadState();
-  if (sv) { S = sv; updateTrack(); showQuestion(S.currentQ); }
-  else startFresh();
-}
-
-/* ----------------------------------------------------------------
-   CODENAME
-   ---------------------------------------------------------------- */
-function submitCodename() {
-  const inp = document.getElementById('codename-input');
-  const raw = inp.value.trim();
-  if (!raw) {
-    inp.style.borderColor = 'var(--red)';
-    inp.placeholder = 'Please enter a codename first!';
-    setTimeout(() => {
-      inp.style.borderColor = '';
-      inp.placeholder = 'e.g.  PIXEL  ·  SHADOW  ·  ACE';
-    }, 1600);
-    return;
-  }
-  S.codename   = raw.toUpperCase().slice(0, 18);
-  S.phase      = 'question';
-  S.startTime  = Date.now();
-  saveState();
-  showQuestion(0);
-}
-
-/* ----------------------------------------------------------------
-   QUESTION DISPLAY
-   ---------------------------------------------------------------- */
-function showQuestion(idx) {
-  S.currentQ     = idx;
-  S.wrongAttempts = 0;
-  const q = QUESTIONS[idx];
-
-  document.getElementById('q-count').textContent  = (idx + 1) + ' / ' + QUESTIONS.length;
-  document.getElementById('room-badge').textContent = 'Room ' + (idx + 1) + ' — ' + q.room;
-  document.getElementById('q-text').textContent   = q.question;
-
-  // Build choice buttons
-  const cont = document.getElementById('choices');
-  cont.innerHTML = '';
-  const LETTERS = ['A','B','C','D','E'];
-  q.choices.forEach((choice, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'choice-btn';
-    btn.id = 'c' + i;
-    btn.innerHTML = '<span class="letter">' + LETTERS[i] + '</span><span>' + choice + '</span>';
-    btn.onclick = () => pick(i);
-    cont.appendChild(btn);
-  });
-
-  // Reset feedback
-  const hb = document.getElementById('hint-box');
-  hb.className  = 'fb fb-hint';
-  hb.style.borderLeftColor = '';
-  hb.style.color = '';
-  document.getElementById('ok-box').className = 'fb fb-ok';
-  document.getElementById('skip-btn').style.display = 'none';
-
-  updateTrack();
-  showScreen('question');
-  saveState();
-}
-
-/* ----------------------------------------------------------------
-   ANSWER SELECTION
-   ---------------------------------------------------------------- */
-function pick(choiceIdx) {
-  const q    = QUESTIONS[S.currentQ];
-  const btns = document.querySelectorAll('.choice-btn');
-  btns.forEach(b => { b.disabled = true; });
-
-  if (choiceIdx === q.answer) {
-    onCorrect(choiceIdx);
-  } else {
-    onWrong(choiceIdx, btns);
-  }
-}
-
-function onCorrect(ci) {
-  const idx = S.currentQ;
-  S.results[idx]  = 'correct';
-  S.firstTry[idx] = (S.wrongAttempts === 0);
-
-  document.getElementById('c' + ci).classList.add('correct');
-  document.getElementById('ok-box').className = 'fb fb-ok show';
-  document.getElementById('seg' + idx).className = 'p-seg unlocked';
-
-  // green flash
-  const fl = document.getElementById('flash');
-  fl.classList.add('on');
-  setTimeout(() => fl.classList.remove('on'), 280);
-
-  saveState();
-  setTimeout(() => {
-    const next = idx + 1;
-    if (next < QUESTIONS.length) showQuestion(next);
-    else showResults();
-  }, 1550);
-}
-
-function onWrong(ci, btns) {
-  S.wrongAttempts++;
-  document.getElementById('c' + ci).classList.add('wrong');
-
-  const hb = document.getElementById('hint-box');
-  hb.textContent = '💡  Hint: ' + QUESTIONS[S.currentQ].hint;
-  hb.className   = 'fb fb-hint show';
-
-  setTimeout(() => {
-    btns.forEach(b => { b.disabled = false; b.classList.remove('wrong'); });
-  }, 480);
-
-  if (S.wrongAttempts >= 2) {
-    document.getElementById('skip-btn').style.display = 'block';
-  }
-}
-
-/* ----------------------------------------------------------------
-   RESET CURRENT QUESTION
-   ---------------------------------------------------------------- */
-function resetQ() {
-  S.wrongAttempts = 0;
-  document.querySelectorAll('.choice-btn').forEach(b => {
-    b.disabled = false;
-    b.className = 'choice-btn';
-  });
-  const hb = document.getElementById('hint-box');
-  hb.className = 'fb fb-hint';
-  hb.style.borderLeftColor = '';
-  hb.style.color = '';
-  document.getElementById('skip-btn').style.display = 'none';
-}
-
-/* ----------------------------------------------------------------
-   SKIP QUESTION
-   ---------------------------------------------------------------- */
-function skipQ() {
-  const idx = S.currentQ;
-  const q   = QUESTIONS[idx];
-
-  S.results[idx]  = 'skipped';
-  S.firstTry[idx] = false;
-
-  document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
-  document.getElementById('c' + q.answer).classList.add('revealed');
-
-  const hb = document.getElementById('hint-box');
-  hb.textContent = '🔓  The correct answer was: ' + q.choices[q.answer];
-  hb.className = 'fb fb-hint show';
-  hb.style.borderLeftColor = 'var(--amber)';
-  hb.style.color = 'var(--amber)';
-
-  document.getElementById('seg' + idx).className = 'p-seg skipped';
-  saveState();
-
-  setTimeout(() => {
-    const next = idx + 1;
-    if (next < QUESTIONS.length) showQuestion(next);
-    else showResults();
-  }, 2400);
-}
-
-/* ----------------------------------------------------------------
-   PROGRESS TRACK
-   ---------------------------------------------------------------- */
-function updateTrack() {
-  for (let i = 0; i < QUESTIONS.length; i++) {
-    const seg = document.getElementById('seg' + i);
-    if (!seg) continue;
-    if      (S.results[i] === 'correct')  seg.className = 'p-seg unlocked';
-    else if (S.results[i] === 'skipped')  seg.className = 'p-seg skipped';
-    else if (i === S.currentQ)            seg.className = 'p-seg current';
-    else                                  seg.className = 'p-seg';
-  }
-}
-
-/* ----------------------------------------------------------------
-   RESULTS
-   ---------------------------------------------------------------- */
-function showResults() {
-  S.endTime = Date.now();
-  S.phase   = 'results';
-  saveState();
-
-  const total   = QUESTIONS.length;
-  const correct = S.results.filter(r => r === 'correct').length;
-  const skipped = S.results.filter(r => r === 'skipped').length;
-  const elapsed = S.endTime - S.startTime;
-
-  // Headline
-  let headline, hColor;
-  if (correct === total) {
-    headline = '🏆  MISSION COMPLETE';    hColor = 'var(--green)';
-  } else if (correct >= Math.round(total * 0.8)) {
-    headline = '✅  MISSION SUCCESS';     hColor = 'var(--cyan-hi)';
-  } else if (correct >= Math.round(total * 0.6)) {
-    headline = '⚠️  PARTIALLY UNLOCKED'; hColor = 'var(--amber)';
-  } else {
-    headline = '🔒  MISSION INCOMPLETE';  hColor = 'var(--red)';
-  }
-
-  document.getElementById('res-headline').textContent = headline;
-  document.getElementById('res-headline').style.color = hColor;
-  document.getElementById('res-agent').textContent = 'Agent: ' + S.codename;
-  document.getElementById('res-footer').textContent =
-    CONFIG.teacher + '  ·  ' + CONFIG.subject + '  ·  ' + new Date().toLocaleDateString();
-
-  document.getElementById('res-score').textContent = correct + ' / ' + total;
-  document.getElementById('res-stars').textContent = calcStars(correct, total);
-  document.getElementById('st-time').textContent   = fmtTime(elapsed);
-  document.getElementById('st-ok').textContent     = correct;
-  document.getElementById('st-skip').textContent   = skipped;
-
-  // Results grid with staggered reveal
-  const grid = document.getElementById('res-grid');
-  grid.innerHTML = '';
-  S.results.forEach((r, i) => {
-    const cell = document.createElement('div');
-    const cls  = r === 'correct' ? 'unlocked' : r === 'skipped' ? 'skipped' : 'pending';
-    const icon = r === 'correct' ? '🔓' : r === 'skipped' ? '🔒' : '—';
-    cell.className = 'r-cell ' + cls;
-    cell.innerHTML = '<div class="rn">#' + (i+1) + '</div><div class="ri">' + icon + '</div>';
-    cell.title = QUESTIONS[i].room;
-    cell.style.opacity   = '0';
-    cell.style.transform = 'scale(0.75)';
-    setTimeout(() => {
-      cell.style.transition = 'all 0.28s';
-      cell.style.opacity    = '1';
-      cell.style.transform  = 'scale(1)';
-    }, 40 + i * 55);
-    grid.appendChild(cell);
-  });
-
-  showScreen('results');
-}
-
-function calcStars(correct, total) {
-  const p = correct / total;
-  if (p === 1)    return '★★★★★';
-  if (p >= 0.9)   return '★★★★☆';
-  if (p >= 0.75)  return '★★★☆☆';
-  if (p >= 0.55)  return '★★☆☆☆';
-  return '★☆☆☆☆';
-}
-
-function fmtTime(ms) {
-  const s = Math.floor(ms / 1000);
-  const m = Math.floor(s / 60);
-  return m > 0 ? m + 'm ' + (s % 60) + 's' : s + 's';
-}
-
-/* ----------------------------------------------------------------
-   RESET / MODAL
-   ---------------------------------------------------------------- */
-function confirmReset() { document.getElementById('modal-reset').classList.add('show'); }
-function closeModal()    { document.getElementById('modal-reset').classList.remove('show'); }
-function fullReset()     { closeModal(); clearState(); location.reload(); }
-
-/* ----------------------------------------------------------------
-   LOCAL STORAGE
-   ---------------------------------------------------------------- */
-function saveState() {
-  try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(S)); } catch(e) {}
-}
-function loadState() {
-  try {
-    const r = localStorage.getItem(CONFIG.storageKey);
-    return r ? JSON.parse(r) : null;
-  } catch(e) { return null; }
-}
-function clearState() {
-  try { localStorage.removeItem(CONFIG.storageKey); } catch(e) {}
+  try { localStorage.removeItem(CONFIG.storageKey); } catch(e) {}
 }
 
 </script>
